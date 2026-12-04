@@ -1,215 +1,309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BD Automation Tools — Cyber Team Help</title>
-<meta name="description" content="ফ্রি অটোমেশন টুলস: ব্যাচ ইমেজ কমপ্রেসর, WhatsApp লিংক জেনারেটর, টেক্সট অটোমেশন, QR জেনারেটর — Powered by Cyber Team Help">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Automation Tools — ভাইরাল অটোমেশন টুলস হাব</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0e17;color:#e6edf3;min-height:100vh}
-header{background:linear-gradient(135deg,#0d2137,#0a0e17);padding:28px 16px;text-align:center;border-bottom:2px solid #00e5ff}
-header h1{font-size:28px;color:#00e5ff;letter-spacing:1px}
-header p{color:#8b949e;margin-top:6px;font-size:14px}
-.badge{display:inline-block;background:#00e5ff;color:#00131a;font-weight:700;border-radius:20px;padding:2px 12px;font-size:12px;margin-top:10px}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px;background:#0d1117;position:sticky;top:0;z-index:9}
-nav button{background:#161b22;color:#e6edf3;border:1px solid #30363d;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:14px}
-nav button.active{background:#00e5ff;color:#00131a;font-weight:700;border-color:#00e5ff}
-main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
-section{display:none;background:#0d1117;border:1px solid #21262d;border-radius:14px;padding:20px}
-section.active{display:block}
-h2{color:#00e5ff;font-size:20px;margin-bottom:8px}
-.sub{color:#8b949e;font-size:13px;margin-bottom:16px}
-label{display:block;font-size:13px;color:#c9d1d9;margin:12px 0 5px}
-input,select,textarea{width:100%;background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:8px;padding:10px;font-size:15px}
-textarea{min-height:130px;resize:vertical}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
-.btn{background:#00e5ff;color:#00131a;border:none;padding:12px 18px;border-radius:9px;font-weight:700;cursor:pointer;font-size:15px;margin-top:14px;width:100%}
-.btn:active{transform:scale(.98)}
-.btn2{background:#21262d;color:#e6edf3;border:1px solid #30363d;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px;margin-top:8px}
-.out{background:#010409;border:1px dashed #30363d;border-radius:9px;padding:12px;margin-top:14px;font-size:14px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
-.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;text-align:center}
-.card img{max-width:100%;border-radius:6px}
-.card a{display:inline-block;margin-top:8px;background:#00e5ff;color:#00131a;text-decoration:none;font-weight:700;font-size:12px;padding:6px 10px;border-radius:6px}
-.card small{color:#8b949e;display:block;margin-top:5px}
-footer{text-align:center;color:#8b949e;font-size:12px;padding:22px}
-footer b{color:#00e5ff}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stats span{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:4px 11px;font-size:12px}
+:root{--bg:#ffffff;--bg2:#f6f7f9;--card:#ffffff;--card2:#f0fdf4;--text:#0f1a2e;--muted:#5b6b82;--line:#e6eaf0;--green:#059669;--green2:#0f766e;--orange:#ea580c;--amber:#f59e0b;--red:#e11d48;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0f1e;--bg2:#0f172a;--card:#111827;--card2:#132a22;--text:#f1f5f9;--muted:#94a3b8;--line:#1e293b;--green:#34d399;--green2:#2dd4bf}}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit}button,input,select,textarea{font-family:inherit}
+button,[role="button"]{min-height:44px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:20px}.logo span{color:var(--green)}
+.top-actions{display:flex;gap:8px}.pill{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.pill.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.hero{max-width:1180px;margin:0 auto;padding:28px 18px 10px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero-main{background:#0f1a2e;color:#fff;border-radius:24px;padding:28px 26px;position:relative;overflow:hidden}
+.hero-main:after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:#059669;border-radius:50%;opacity:.25}
+.badge{display:inline-flex;background:#ecfdf5;color:#065f46;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.hero-main h1{font-size:42px;line-height:1.05;letter-spacing:-.03em;margin:14px 0 10px;font-family:"Plus Jakarta Sans",sans-serif}
+.hero-main h1 em{color:#fbbf24;font-style:normal}
+.hero-main p{color:#cbd5e1;font-size:17px;max-width:560px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:12px 14px;border-radius:14px}.stat b{font-size:20px;display:block;line-height:1}.stat span{font-size:13px;color:#94a3b8}
+.hero-side{display:grid;gap:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.mini h3{margin:0 0 6px}.mini p{margin:0;color:var(--muted);font-size:14.5px}
+.money{background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fed7aa;color:#431407}
+@media(prefers-color-scheme:dark){.money{background:#2a1503;color:#ffedd5;border-color:#7c2d12}}
+.searchbar{max-width:1180px;margin:16px auto 0;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:220px;padding:14px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0;max-width:1180px;margin:0 auto}
+.cat{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.cat.active{background:var(--text);color:var(--bg)}
+.section{max-width:1180px;margin:0 auto;padding:22px 18px}
+.section h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}.section p.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.tool-card:hover{border-color:var(--green)}
+.icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--card2)}
+.tool-card h3{margin:2px 0 0;font-size:18px;line-height:1.3}.tool-card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;font-weight:700;padding:4px 7px;border-radius:999px;background:#fef3c7;color:#92400e}.tag.green{background:#dcfce7;color:#166534}.tag.red{background:#ffe4e6;color:#9f1239}
+.workspace{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ws-box{max-width:980px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ws-box h3{margin:0 0 4px;font-size:24px}.ws-box .desc{color:var(--muted);margin:0 0 16px}
+label{font-weight:600;font-size:14px;display:block;margin:12px 0 6px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.btn{padding:12px 18px;border-radius:999px;border:0;font-weight:700;cursor:pointer;background:var(--green);color:#fff}
+.btn.secondary{background:var(--text);color:var(--bg)}.btn.outline{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.result{background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:15px}
+.hidden{display:none!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.playbook{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:800px){.playbook{grid-template-columns:1fr}}
+.play{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.play b.num{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.deploy{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.deploy{grid-template-columns:1fr}}
+.deploy-card{border-radius:20px;padding:22px;color:#fff}.deploy-card.v{background:#111827}.deploy-card.a{background:#065f46}
+.deploy-card code{background:rgba(255,255,255,.15);padding:2px 6px;border-radius:6px}
+.kbd{font-size:13.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+input[type=range]{width:100%}
+canvas{max-width:100%}
+footer{max-width:1180px;margin:0 auto;padding:24px 18px 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header>
-<h1>⚡ BD AUTOMATION TOOLS</h1>
-<p>এক ক্লিকে ঘণ্টার কাজ — সব টুল ১০০% ফ্রি, কোনো সার্ভারে ফাইল যায় না</p>
-<span class="badge">POWERED BY CYBER TEAM HELP</span>
-</header>
-<nav>
-<button class="active" data-t="img">🖼️ ইমেজ অটোমেশন</button>
-<button data-t="wa">💬 WhatsApp লিংক</button>
-<button data-t="txt">📝 টেক্সট অটোমেশন</button>
-<button data-t="rep">🔁 টেক্সট রিপিটার</button>
-<button data-t="qr">📱 QR জেনারেটর</button>
-</nav>
-<main>
+<header class="topbar"><div class="topbar-in"><div class="logo">AUTO<span>TOOLS</span> • BD</div><div class="top-actions"><a class="pill" href="#tools">সব টুলস</a><a class="pill primary" href="#income">ইনকাম প্ল্যান</a></div></div></header>
 
-<!-- IMAGE AUTOMATION -->
-<section id="img" class="active">
-<h2>🖼️ ব্যাচ ইমেজ কমপ্রেসর + রিসাইজার</h2>
-<p class="sub">একসাথে অনেক ছবি সিলেক্ট করুন — চাকরির ছবি (300×300), সিগনেচার (300×80) বা কাস্টম সাইজে রিসাইজ + নির্দিষ্ট KB-তে কমপ্রেস হয়ে যাবে।</p>
-<label>ছবি সিলেক্ট করুন (একাধিক)</label>
-<input type="file" id="imgFiles" accept="image/*" multiple>
-<div class="row">
-<div><label>প্রিসেট সাইজ</label>
-<select id="imgPreset">
-<option value="300x300">চাকরির ছবি — 300×300</option>
-<option value="300x80">সিগনেচার — 300×80</option>
-<option value="600x600">600×600</option>
-<option value="passport">পাসপোর্ট — 413×531</option>
-<option value="custom">কাস্টম</option>
-<option value="none">শুধু কমপ্রেস (সাইজ একই)</option>
-</select></div>
-<div><label>কাস্টম Width × Height</label>
-<div class="row"><input type="number" id="imgW" placeholder="Width"><input type="number" id="imgH" placeholder="Height"></div></div>
-<div><label>টার্গেট সাইজ (KB)</label><input type="number" id="imgKB" value="100"></div>
+<section class="hero">
+<div class="hero-grid">
+<div class="hero-main">
+<span class="badge">🇧🇩 বাংলাদেশের জন্য • ১০০% ফ্রি • লগইন লাগবে না</span>
+<h1>এক অ্যাপে ১২টা<br><em>অটোমেশন টুলস</em><br>যেগুলো মানুষ প্রতিদিন খোঁজে</h1>
+<p>WhatsApp বাল্ক মেসেজ, ক্যাপশন জেনারেটর, চাকরির ছবি রিসাইজ, QR, ইনভয়েস, পাসওয়ার্ড — সব কাজ এখন ১ ক্লিকে। শেয়ার করলেই ভাইরাল, ট্রাফিক মানেই ইনকাম।</p>
+<div class="stats"><div class="stat"><b>12</b><span>লাইভ টুলস</span></div><div class="stat"><b>0 টাকা</b><span>ব্যবহার খরচ</span></div><div class="stat"><b>2 in 1</b><span>App + Website</span></div><div class="stat"><b>24/7</b><span>অটোমেশন</span></div></div>
+<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><a href="#tools" style="background:#fff;color:#0f172a;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">🚀 টুলস ব্যবহার করো</a><button onclick="sharePage()" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer">শেয়ার করে ভাইরাল করো</button></div>
 </div>
-<button class="btn" onclick="processImages()">⚡ সব ছবি প্রসেস করুন</button>
-<div class="grid" id="imgOut"></div>
-</section>
-
-<!-- WHATSAPP LINK -->
-<section id="wa">
-<h2>💬 WhatsApp নম্বর → লিংক অটোমেশন</h2>
-<p class="sub">অনলাইন সেলারদের জন্য: একসাথে অনেক নম্বর পেস্ট করুন, প্রতিটার ক্লিক-টু-চ্যাট লিংক তৈরি হয়ে যাবে। মেসেজও সেট করে দেওয়া যাবে।</p>
-<label>মোবাইল নম্বর (প্রতি লাইনে একটা, 01XXXXXXXXX)</label>
-<textarea id="waNums" placeholder="01712345678&#10;01812345678"></textarea>
-<label>রেডি মেসেজ (ঐচ্ছিক)</label>
-<input id="waMsg" placeholder="আসসালামু আলাইকুম, আমি অর্ডার করতে চাই">
-<button class="btn" onclick="makeWaLinks()">⚡ লিংক তৈরি করুন</button>
-<div style="margin-top:10px"><button class="btn2" onclick="copyOut('waOut')">📋 সব লিংক কপি</button></div>
-<div class="out" id="waOut">এখানে লিংক আসবে…</div>
-</section>
-
-<!-- TEXT AUTOMATION -->
-<section id="txt">
-<h2>📝 টেক্সট অটোমেশন</h2>
-<p class="sub">ডুপ্লিকেট লাইন বাদ, সাজানো, প্রতি লাইনে প্রিফিক্স/সাফিক্স যোগ, ইমেইল/নম্বর/লিংক আলাদা করা — সব এক ক্লিকে।</p>
-<textarea id="txtIn" placeholder="এখানে টেক্সট পেস্ট করুন…"></textarea>
-<div class="stats" id="txtStats"><span>শব্দ: 0</span><span>অক্ষর: 0</span><span>লাইন: 0</span></div>
-<div class="row">
-<div><label>প্রতি লাইনের আগে (Prefix)</label><input id="pre" placeholder="যেমন: ✅ "></div>
-<div><label>প্রতি লাইনের পরে (Suffix)</label><input id="suf" placeholder="যেমন: ."></div>
+<div class="hero-side">
+<div class="mini money"><h3>💰 ইনকাম কীভাবে হবে?</h3><p><b>ওয়েবসাইটে AdSense + অ্যাপে AdMob</b> — প্রতিদিন ১,০০০ ভিজিটর = আনুমানিক $3–$12। ফেসবুক পেজ/গ্রুপ থেকে ট্রাফিক আনলেই শুরু। নিচে পুরো প্ল্যান দেওয়া আছে।</p></div>
+<div class="mini"><h3>📱 App + Vercel Website — দুটোই</h3><p>এই একই কোড Vercel-এ ডিপ্লয় হবে ওয়েবসাইট হিসেবে, আর PWA হিসেবে ফোনে Install করে অ্যাপের মতো চলবে। নিচে <a href="#deploy" style="font-weight:700;text-decoration:underline">Deploy গাইড</a> দেখো।</p></div>
+<div class="mini"><h3>🔥 সবচেয়ে বেশি চাহিদা কোনটায়?</h3><p>1) চাকরির ছবি রিসাইজার &nbsp; 2) WhatsApp Bulk Link &nbsp; 3) Caption Generator — এই ৩টা ফেসবুকে শেয়ার হয় সবচেয়ে বেশি।</p></div>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn2" onclick="txtOp('dedupe')">ডুপ্লিকেট বাদ</button>
-<button class="btn2" onclick="txtOp('sort')">A→Z সাজান</button>
-<button class="btn2" onclick="txtOp('noempty')">খালি লাইন বাদ</button>
-<button class="btn2" onclick="txtOp('upper')">UPPERCASE</button>
-<button class="btn2" onclick="txtOp('lower')">lowercase</button>
-<button class="btn2" onclick="txtOp('prefix')">Prefix/Suffix যোগ</button>
-<button class="btn2" onclick="txtOp('emails')">ইমেইল আলাদা করুন</button>
-<button class="btn2" onclick="txtOp('phones')">নম্বর আলাদা করুন</button>
-<button class="btn2" onclick="txtOp('links')">লিংক আলাদা করুন</button>
-<button class="btn2" onclick="copyOut('txtIn')">📋 কপি</button>
 </div>
 </section>
 
-<!-- REPEATER -->
-<section id="rep">
-<h2>🔁 টেক্সট রিপিটার</h2>
-<p class="sub">একই টেক্সট শতবার কপি-পেস্টের ঝামেলা শেষ — সংখ্যা দিন, অটো তৈরি।</p>
-<label>টেক্সট</label>
-<input id="repTxt" placeholder="যেমন: ভালোবাসা ❤️">
-<div class="row">
-<div><label>কতবার</label><input type="number" id="repN" value="100"></div>
-<div><label>আলাদা হবে</label>
-<select id="repSep"><option value="line">প্রতি লাইনে</option><option value="space">স্পেস দিয়ে</option><option value="none">জোড়া লাগিয়ে</option></select></div>
+<div class="searchbar"><input id="search" type="text" placeholder="🔍 টুল খুঁজুন — যেমন: whatsapp, caption, qr, cgpa, photo..." oninput="filterTools()"><button class="btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">খুঁজুন</button></div>
+<div class="cats" id="cats">
+<button class="cat active" data-cat="all" onclick="setCat(this)">সব টুলস</button>
+<button class="cat" data-cat="social" onclick="setCat(this)">📱 Social Media</button>
+<button class="cat" data-cat="business" onclick="setCat(this)">💼 Business</button>
+<button class="cat" data-cat="job" onclick="setCat(this)">🎓 Job & Study</button>
+<button class="cat" data-cat="daily" onclick="setCat(this)">⚡ Daily Tools</button>
 </div>
-<button class="btn" onclick="doRepeat()">⚡ তৈরি করুন</button>
-<div style="margin-top:10px"><button class="btn2" onclick="copyOut('repOut')">📋 কপি</button></div>
-<div class="out" id="repOut">এখানে আসবে…</div>
+
+<section class="section" id="tools"><h2>সব অটোমেশন টুলস</h2><p class="sub">যেকোনো কার্ডে ট্যাপ করলেই নিচে টুলটা খুলে যাবে — কোনো সাইনআপ নেই।</p>
+<div class="grid" id="grid"></div>
 </section>
+
+<section class="workspace"><div class="section"><div class="ws-box" id="workspace">
+<div id="ws-empty"><h3>👆 একটা টুল সিলেক্ট করো</h3><p class="desc">উপরের লিস্ট থেকে যেকোনো টুলে ক্লিক করো — এখানেই কাজ শুরু হবে।</p></div>
+
+<!-- WhatsApp -->
+<div class="tool-pane hidden" data-pane="whatsapp">
+<h3>💬 WhatsApp Bulk Message Link Generator</h3><p class="desc">দোকান/অনলাইন বিজনেসের জন্য সেরা অটোমেশন। অনেক নাম্বারে একই মেসেজের লিংক একসাথে বানাও — একে একে ক্লিক করলেই চ্যাট ওপেন হবে।</p>
+<label>তোমার মেসেজ</label><textarea id="waMsg">আসসালামু আলাইকুম! আমাদের নতুন অফার চলছে — আজ অর্ডার করলেই ২০% ছাড়। বিস্তারিত জানতে রিপ্লাই করুন।</textarea>
+<label>মোবাইল নাম্বার (প্রতি লাইনে একটা, 01 দিয়ে)</label><textarea id="waNums" placeholder="01712345678&#10;01812345678&#10;01912345678"></textarea>
+<div style="margin-top:12px" class="row"><button class="btn" onclick="genWA()">⚡ লিংক তৈরি করো</button><button class="btn outline" onclick="copyText(document.getElementById('waOut').innerText)">সব কপি করো</button></div>
+<div class="result" id="waOut">এখানে লিংকগুলো আসবে...</div>
+</div>
+
+<!-- Caption -->
+<div class="tool-pane hidden" data-pane="caption">
+<h3>✨ Caption + Hashtag Generator</h3><p class="desc">Facebook, Instagram, TikTok-এর জন্য ভাইরাল ক্যাপশন। ক্যাটাগরি বেছে Generate চাপো।</p>
+<div class="row"><div><label>ক্যাটাগরি</label><select id="capCat"><option value="business">Business / Shop</option><option value="food">Food</option><option value="fashion">Fashion</option><option value="islamic">Islamic</option><option value="motivation">Motivation</option><option value="funny">Funny</option></select></div><div><label>প্রোডাক্ট / টপিক</label><input type="text" id="capTopic" value="নতুন কালেকশন"></div></div>
+<button class="btn" style="margin-top:14px" onclick="genCaption()">জেনারেট করো</button>
+<div class="result" id="capOut"></div>
+</div>
+
+<!-- YouTube -->
+<div class="tool-pane hidden" data-pane="youtube">
+<h3>▶️ YouTube SEO Kit — Title, Description, Tags</h3><p class="desc">একটা কীওয়ার্ড দিলেই ১০টা টাইটেল আইডিয়া, পুরো ডেসক্রিপশন আর ট্যাগ রেডি।</p>
+<label>ভিডিওর টপিক / Keyword</label><input type="text" id="ytKey" value="কিভাবে অনলাইনে টাকা ইনকাম করবেন">
+<button class="btn" style="margin-top:12px" onclick="genYT()">SEO Kit তৈরি করো</button>
+<div class="result" id="ytOut"></div>
+</div>
+
+<!-- Photo -->
+<div class="tool-pane hidden" data-pane="photo">
+<h3>🖼️ চাকরির ছবি + সিগনেচার রিসাইজার</h3><p class="desc">সরকারি চাকরির আবেদনের জন্য 300×300 ছবি ও 300×80 সিগনেচার — সাইজ কমিয়ে ডাউনলোড করো।</p>
+<div class="row"><div><label>টাইপ</label><select id="photoType"><option value="300x300">ছবি — 300 × 300</option><option value="300x80">সিগনেচার — 300 × 80</option><option value="passport">Passport — 600 × 600</option></select></div><div><label>ছবি আপলোড</label><input type="file" id="photoFile" accept="image/*"></div></div>
+<label>কোয়ালিটি (সাইজ কমাতে কমাও)</label><input type="range" id="photoQ" min="30" max="95" value="82" oninput="drawPhoto()"><span id="qVal">82%</span>
+<div style="margin-top:12px"><canvas id="photoCanvas" width="300" height="300" style="border:1px solid #ddd;border-radius:12px"></canvas></div>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="drawPhoto()">প্রিভিউ করো</button><button class="btn secondary" onclick="downloadPhoto()">⬇️ ডাউনলোড করো</button></div><p class="kbd" id="photoInfo"></p>
+</div>
 
 <!-- QR -->
-<section id="qr">
-<h2>📱 ব্যাচ QR কোড জেনারেটর</h2>
-<p class="sub">প্রতি লাইনে একটা করে লিংক/টেক্সট দিন — প্রতিটার আলাদা QR কোড তৈরি হয়ে যাবে, ডাউনলোডও করা যাবে।</p>
-<textarea id="qrIn" placeholder="https://example.com&#10;আপনার দোকানের নাম"></textarea>
-<button class="btn" onclick="makeQR()">⚡ QR তৈরি করুন</button>
-<div class="grid" id="qrOut"></div>
+<div class="tool-pane hidden" data-pane="qr">
+<h3>🔳 QR Code Generator</h3><p class="desc">দোকানের বিকাশ নাম্বার, ফেসবুক পেজ, ওয়াইফাই — যেকোনো লিংকের QR বানাও, প্রিন্ট করে দোকানে লাগাও।</p>
+<label>লিংক / টেক্সট</label><input type="text" id="qrText" value="https://www.facebook.com/">
+<button class="btn" style="margin-top:12px" onclick="genQR()">QR বানাও</button>
+<div id="qrBox" style="margin-top:16px;background:#fff;padding:16px;display:inline-block;border-radius:12px"></div>
+</div>
+
+<!-- Text -->
+<div class="tool-pane hidden" data-pane="text">
+<h3>📝 Text Automation Suite</h3><p class="desc">Word count, duplicate লাইন রিমুভ, case convert — কনটেন্ট রাইটারদের ডেইলি অটোমেশন।</p>
+<textarea id="textIn" oninput="textStats()" placeholder="এখানে টেক্সট পেস্ট করো..."></textarea>
+<p class="kbd" id="textStat">Words: 0 • Characters: 0 • Lines: 0 • Reading: 0 min</p>
+<div class="row"><button class="btn outline" onclick="textOp('upper')">UPPERCASE</button><button class="btn outline" onclick="textOp('lower')">lowercase</button><button class="btn outline" onclick="textOp('title')">Title Case</button><button class="btn outline" onclick="textOp('dupe')">Duplicate লাইন বাদ</button><button class="btn" onclick="copyText(document.getElementById('textIn').value)">কপি করো</button></div>
+</div>
+
+<!-- Money -->
+<div class="tool-pane hidden" data-pane="money">
+<h3>💸 বিকাশ / নগদ / রকেট চার্জ ক্যালকুলেটর</h3><p class="desc">ক্যাশআউটের আগে আসল চার্জ জেনে নাও — প্রতিদিন হাজারো মানুষ এটা খোঁজে।</p>
+<div class="row"><div><label>পরিমাণ (টাকা)</label><input type="number" id="moneyAmt" value="5000"></div><div><label>সার্ভিস</label><select id="moneyType"><option value="1.85">বিকাশ ক্যাশআউট — এজেন্ট (1.85%)</option><option value="1.49">বিকাশ ক্যাশআউট — প্রিয় এজেন্ট / ATM (1.49%)</option><option value="1.45">নগদ ক্যাশআউট — অ্যাপ (1.45%)</option><option value="1.85">নগদ ক্যাশআউট — USSD (1.85%)</option><option value="1.67">রকেট ক্যাশআউট (1.67%)</option><option value="0.99">উপায় ক্যাশআউট (0.99%*)</option></select></div></div>
+<button class="btn" style="margin-top:12px" onclick="calcMoney()">হিসাব করো</button>
+<div class="result" id="moneyOut"></div><p class="kbd">* রেট পরিবর্তন হতে পারে — অফিসিয়াল অ্যাপে যাচাই করে নিও।</p>
+</div>
+
+<!-- Invoice -->
+<div class="tool-pane hidden" data-pane="invoice">
+<h3>🧾 Auto Invoice / Memo Generator</h3><p class="desc">দোকানের নাম, আইটেম দিলেই প্রফেশনাল ইনভয়েস রেডি — প্রিন্ট বা স্ক্রিনশট নাও।</p>
+<div class="row"><div><label>দোকানের নাম</label><input type="text" id="invShop" value="My Shop BD"></div><div><label>কাস্টমারের নাম</label><input type="text" id="invCust" value="Customer"></div></div>
+<label>আইটেম (নাম, দাম, পরিমাণ — প্রতি লাইনে)</label><textarea id="invItems">T-Shirt,550,2
+Pant,850,1
+Delivery,60,1</textarea>
+<div class="row"><div><label>ডিসকাউন্ট (টাকা)</label><input type="number" id="invDisc" value="0"></div><div><label>অগ্রিম (টাকা)</label><input type="number" id="invAdv" value="0"></div></div>
+<button class="btn" style="margin-top:12px" onclick="genInvoice()">ইনভয়েস তৈরি করো</button>
+<div class="result" id="invOut" style="background:#fff;color:#111"></div>
+</div>
+
+<!-- Password -->
+<div class="tool-pane hidden" data-pane="password">
+<h3>🔐 Strong Password Generator</h3><p class="desc">হ্যাক-প্রুফ পাসওয়ার্ড এক ক্লিকে। প্রতিটা অ্যাকাউন্টে আলাদা পাসওয়ার্ড ব্যবহার করো।</p>
+<label>দৈর্ঘ্য: <span id="pwLenVal">16</span></label><input type="range" id="pwLen" min="8" max="32" value="16" oninput="document.getElementById('pwLenVal').innerText=this.value">
+<button class="btn" style="margin-top:10px" onclick="genPass()">নতুন পাসওয়ার্ড বানাও</button>
+<div class="result" id="pwOut" style="font-family:monospace;font-size:18px;letter-spacing:.02em"></div>
+<button class="btn outline" onclick="copyText(document.getElementById('pwOut').innerText)">কপি করো</button>
+</div>
+
+<!-- Age + CGPA -->
+<div class="tool-pane hidden" data-pane="age">
+<h3>🎂 চাকরির বয়স ক্যালকুলেটর</h3><p class="desc">জন্ম তারিখ দিলে সার্কুলারের তারিখ অনুযায়ী সঠিক বয়স — বছর, মাস, দিনে।</p>
+<div class="row"><div><label>জন্ম তারিখ</label><input type="date" id="dob"></div><div><label>যে তারিখে বয়স ধরতে চাও</label><input type="date" id="targetDate"></div></div>
+<button class="btn" style="margin-top:12px" onclick="calcAge()">বয়স বের করো</button>
+<div class="result" id="ageOut"></div>
+</div>
+
+<div class="tool-pane hidden" data-pane="cgpa">
+<h3>🎓 CGPA Calculator</h3><p class="desc">প্রতি সাবজেক্টের Grade Point ও Credit দাও — অটো CGPA হিসাব হবে।</p>
+<textarea id="cgpaIn">3.75,3
+3.50,3
+4.00,2
+3.25,3</textarea><p class="kbd">ফরম্যাট: প্রতি লাইনে GradePoint,Credit</p>
+<button class="btn" onclick="calcCGPA()">CGPA হিসাব করো</button>
+<div class="result" id="cgpaOut"></div>
+</div>
+
+<div class="tool-pane hidden" data-pane="bio">
+<h3>😎 Facebook Bio Generator</h3><p class="desc">Attitude, Islamic, Funny, Professional — মুড অনুযায়ী স্টাইলিশ বায়ো।</p>
+<select id="bioMood"><option value="attitude">Attitude</option><option value="islamic">Islamic</option><option value="professional">Professional / Business</option><option value="funny">Funny</option></select>
+<button class="btn" style="margin-top:12px" onclick="genBio()">Bio বানাও</button>
+<div class="result" id="bioOut"></div>
+</div>
+
+</div></div></section>
+
+<section class="section" id="income"><h2>💰 ইনকাম প্ল্যান — ট্রাফিক থেকে টাকা</h2><p class="sub">টুল ফ্রি থাকবে, টাকা আসবে বিজ্ঞাপন + সার্ভিস থেকে। এটাই ভাইরাল টুলসের আসল মডেল।</p>
+<div class="playbook">
+<div class="play"><b class="num">1</b><h3>ট্রাফিক আনো</h3><p>প্রতিদিন ১টা টুল নিয়ে Facebook Reels / TikTok-এ ৩০ সেকেন্ডের ভিডিও দাও — “চাকরির ছবি ১ ক্লিকে রিসাইজ!” জাতীয় হুক। পেজ, গ্রুপ আর Telegram চ্যানেলে লিংক শেয়ার করো। টুলগুলো নিজেই শেয়ার-যোগ্য।</p></div>
+<div class="play"><b class="num">2</b><h3>AdSense + AdMob</h3><p>Vercel ওয়েবসাইটে Google AdSense আর অ্যাপে AdMob বসাও। BD ট্রাফিকে প্রতি ১,০০০ ভিজিটে আনুমানিক $3–$12 আয় সম্ভব (নিশ্চিত গ্যারান্টি নয়, ট্রাফিকের মানের ওপর নির্ভর করে)।</p></div>
+<div class="play"><b class="num">3</b><h3>প্রিমিয়াম সার্ভিস</h3><p>ফ্রি টুলের পাশে পেইড সার্ভিস রাখো: দোকানের জন্য WhatsApp ক্যাম্পেইন সেটআপ, YouTube SEO প্যাকেজ, ইনভয়েস কাস্টমাইজ — প্রতি কাজ ৫০০–২,০০০ টাকা।</p></div>
+</div>
+<div style="margin-top:14px;overflow:auto"><table><tr><th>সোর্স</th><th>কী লাগবে</th><th>সম্ভাব্য আয়*</th></tr><tr><td>ওয়েবসাইট AdSense</td><td>দৈনিক ১,০০০+ ভিজিট</td><td>$90–$360 / মাস</td></tr><tr><td>অ্যাপ AdMob</td><td>৫,০০০+ ইনস্টল</td><td>$50–$250 / মাস</td></tr><tr><td>স্পন্সর পোস্ট</td><td>পেজে ৫০k+ ফলোয়ার</td><td>৫০০–৫,০০০ টাকা / পোস্ট</td></tr><tr><td>পেইড সার্ভিস</td><td>দোকান/পেজ ক্লায়েন্ট</td><td>৫০০–২,০০০ টাকা / কাজ</td></tr></table><p class="kbd">* আনুমানিক ধারণা, আয় ট্রাফিক ও পরিশ্রমের ওপর নির্ভরশীল।</p></div>
 </section>
 
-</main>
-<footer>Developed by <b>MEHEBUB HASAN SHIMUL</b> • <b>CYBER TEAM HELP</b><br>BD Automation Tools — সব টুল আপনার ব্রাউজারেই চলে, কোনো ডাটা সার্ভারে যায় না।</footer>
+<section class="section" id="deploy"><h2>🚀 App + Vercel Website — Deploy গাইড</h2><p class="sub">এই পেজটাই দুই জায়গায় চলবে। আলাদা করে দুবার বানাতে হবে না।</p>
+<div class="deploy">
+<div class="deploy-card v"><h3>🌐 Vercel Website</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li>এই প্রজেক্টটা GitHub-এ পুশ করো</li><li><code>vercel.com</code> → New Project → Repo সিলেক্ট করো</li><li>Framework: <b>Other / Static</b> → Deploy</li><li>লাইভ লিংক পেয়ে যাবে: <code>your-app.vercel.app</code></li><li>পরে AdSense কোড হেডে বসালেই বিজ্ঞাপন চালু</li></ol></div>
+<div class="deploy-card a"><h3>📱 Android App</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li>ফোনের Chrome-এ ওয়েবসাইট খোলো</li><li>মেনু (⋮) → <b>Add to Home screen / Install App</b></li><li>হোম স্ক্রিনে আইকন এসে যাবে — অ্যাপের মতোই খুলবে</li><li>Play Store-এ দিতে চাইলে একই সাইটকে <b>TWA / Capacitor</b> দিয়ে APK বানানো যায়</li><li>APK-তে AdMob বসালে অ্যাপ থেকেও ইনকাম</li></ol></div>
+</div>
+<p style="margin-top:12px;color:var(--muted)">নোট: এই Muse পেজটা হলো লাইভ ওয়েব সংস্করণ। GitHub → Vercel ডিপ্লয় আর Play Store-এর APK বিল্ড আলাদা ধাপ — তোমার GitHub/Vercel কানেক্ট করা থাকলে মূল চ্যাটে বললেই সেই ধাপগুলো করে দেওয়া যাবে।</p>
+</section>
+
+<footer>Automation Tools BD — সব টুল ব্রাউজারেই চলে, তোমার ছবি/ডাটা কোনো সার্ভারে যায় না। • বানানো হয়েছে বাংলাদেশি ছাত্র, চাকরিপ্রার্থী ও অনলাইন ব্যবসায়ীদের জন্য।</footer>
 
 <script>
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
- document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));
- b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');
+var TOOLS=[
+{id:'whatsapp',cat:'business',icon:'💬',title:'WhatsApp Bulk Link Generator',desc:'অনেক নাম্বারে একসাথে মেসেজের লিংক — দোকান ও অনলাইন বিজনেসের জন্য।',tags:['VIRAL','BUSINESS']},
+{id:'caption',cat:'social',icon:'✨',title:'Caption + Hashtag Generator',desc:'Facebook, Instagram, TikTok-এর জন্য রেডিমেড ভাইরাল ক্যাপশন।',tags:['VIRAL','SOCIAL']},
+{id:'youtube',cat:'social',icon:'▶️',title:'YouTube SEO Kit',desc:'Title, Description, Tags — এক ক্লিকে পুরো ভিডিও SEO।',tags:['CREATOR','SEO']},
+{id:'photo',cat:'job',icon:'🖼️',title:'চাকরির ছবি রিসাইজার',desc:'300×300 ছবি ও 300×80 সিগনেচার — সরকারি চাকরির আবেদনের জন্য।',tags:['সবচেয়ে বেশি চাহিদা','JOB']},
+{id:'qr',cat:'business',icon:'🔳',title:'QR Code Generator',desc:'পেজ, পেমেন্ট, ওয়াইফাই — যেকোনো কিছুর QR বানাও।',tags:['BUSINESS']},
+{id:'invoice',cat:'business',icon:'🧾',title:'Auto Invoice Generator',desc:'দোকানের প্রফেশনাল মেমো / ইনভয়েস এক মিনিটে।',tags:['SHOP']},
+{id:'money',cat:'daily',icon:'💸',title:'বিকাশ / নগদ চার্জ ক্যালকুলেটর',desc:'ক্যাশআউটের আসল চার্জ আগেই জেনে নাও।',tags:['DAILY','POPULAR']},
+{id:'text',cat:'social',icon:'📝',title:'Text Automation Suite',desc:'Word count, duplicate রিমুভ, case convert — সব একসাথে।',tags:['WRITER']},
+{id:'password',cat:'daily',icon:'🔐',title:'Password Generator',desc:'শক্তিশালী পাসওয়ার্ড এক ক্লিকে।',tags:['SECURITY']},
+{id:'age',cat:'job',icon:'🎂',title:'চাকরির বয়স ক্যালকুলেটর',desc:'সার্কুলার অনুযায়ী সঠিক বয়স — বছর, মাস, দিনে।',tags:['JOB']},
+{id:'cgpa',cat:'job',icon:'🎓',title:'CGPA Calculator',desc:'সাবজেক্ট অনুযায়ী অটো CGPA হিসাব।',tags:['STUDENT','VIRAL']},
+{id:'bio',cat:'social',icon:'😎',title:'Facebook Bio Generator',desc:'Attitude, Islamic, Professional স্টাইলিশ বায়ো।',tags:['SOCIAL','FUN']}
+];
+var grid=document.getElementById('grid');
+TOOLS.forEach(function(t){
+ var b=document.createElement('button');b.className='tool-card';b.dataset.cat=t.cat;b.dataset.title=(t.title+' '+t.desc).toLowerCase();
+ b.innerHTML='<div class="icon">'+t.icon+'</div><h3>'+t.title+'</h3><p>'+t.desc+'</p><div class="meta">'+t.tags.map(function(x,i){return '<span class="tag '+(i==0?'red':'green')+'">'+x+'</span>'}).join('')+'</div><span style="font-weight:800;color:var(--green)">টুলটা খোলো →</span>';
+ b.onclick=function(){openTool(t.id)};grid.appendChild(b);
 });
-function copyOut(id){const el=document.getElementById(id);const t=el.tagName==='TEXTAREA'||el.tagName==='INPUT'?el.value:el.innerText;navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে ✅'));}
-/* IMAGE */
-async function processImages(){
- const files=document.getElementById('imgFiles').files;const out=document.getElementById('imgOut');out.innerHTML='';
- if(!files.length)return alert('আগে ছবি সিলেক্ট করুন');
- let preset=document.getElementById('imgPreset').value,W,H;
- if(preset==='passport'){W=413;H=531}else if(preset==='custom'){W=+document.getElementById('imgW').value;H=+document.getElementById('imgH').value}
- else if(preset!=='none'){[W,H]=preset.split('x').map(Number)}
- const targetKB=+document.getElementById('imgKB').value||100;
- for(const f of files){
-   const bmp=await createImageBitmap(f);
-   const w=W||bmp.width,h=H||bmp.height;
-   const c=document.createElement('canvas');c.width=w;c.height=h;
-   c.getContext('2d').drawImage(bmp,0,0,w,h);
-   let q=0.92,blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
-   while(blob.size>targetKB*1024&&q>0.08){q-=0.08;blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));}
-   const url=URL.createObjectURL(blob);
-   const d=document.createElement('div');d.className='card';
-   d.innerHTML=`<img src="${url}"><small>${w}×${h} • ${(blob.size/1024).toFixed(1)} KB</small>`;
-   const a=document.createElement('a');a.href=url;a.download='bdtool_'+f.name.replace(/\.\w+$/,'')+'.jpg';a.textContent='⬇️ ডাউনলোড';d.appendChild(a);out.appendChild(d);
- }
+function openTool(id){
+ document.getElementById('ws-empty').classList.add('hidden');
+ document.querySelectorAll('.tool-pane').forEach(function(p){p.classList.add('hidden')});
+ var pane=document.querySelector('[data-pane="'+id+'"]'); if(pane) pane.classList.remove('hidden');
+ document.getElementById('workspace').scrollIntoView({behavior:'smooth',block:'start'});
+ if(id==='caption') genCaption(); if(id==='youtube') genYT(); if(id==='money') calcMoney(); if(id==='password') genPass(); if(id==='bio') genBio();
 }
-/* WHATSAPP */
-function makeWaLinks(){
- const msg=encodeURIComponent(document.getElementById('waMsg').value.trim());
- const lines=document.getElementById('waNums').value.split('\n').map(s=>s.replace(/\D/g,'')).filter(Boolean);
- const links=lines.map(n=>{let num=n;if(num.startsWith('01'))num='88'+num;return `https://wa.me/${num}${msg?'?text='+msg:''}`;});
- document.getElementById('waOut').innerText=links.length?links.join('\n'):'কোনো সঠিক নম্বর পাইনি';
-}
-/* TEXT */
-const ta=document.getElementById('txtIn');
-ta.addEventListener('input',()=>{const v=ta.value;document.getElementById('txtStats').innerHTML=
- `<span>শব্দ: ${v.trim()?v.trim().split(/\s+/).length:0}</span><span>অক্ষর: ${v.length}</span><span>লাইন: ${v?v.split('\n').length:0}</span>`;});
-function txtOp(op){
- let v=ta.value;let lines=v.split('\n');
- if(op==='dedupe')v=[...new Set(lines)].join('\n');
- if(op==='sort')v=lines.sort().join('\n');
- if(op==='noempty')v=lines.filter(l=>l.trim()).join('\n');
- if(op==='upper')v=v.toUpperCase();
- if(op==='lower')v=v.toLowerCase();
- if(op==='prefix'){const p=document.getElementById('pre').value,s=document.getElementById('suf').value;v=lines.map(l=>p+l+s).join('\n');}
- if(op==='emails')v=(v.match(/[\w.+-]+@[\w-]+\.[\w.]+/g)||[]).join('\n')||'ইমেইল পাইনি';
- if(op==='phones')v=(v.match(/01[3-9]\d{8}/g)||[]).join('\n')||'নম্বর পাইনি';
- if(op==='links')v=(v.match(/https?:\/\/[^\s]+/g)||[]).join('\n')||'লিংক পাইনি';
- ta.value=v;ta.dispatchEvent(new Event('input'));
-}
-/* REPEATER */
-function doRepeat(){
- const t=document.getElementById('repTxt').value,n=Math.min(+document.getElementById('repN').value||0,10000),s=document.getElementById('repSep').value;
- const sep=s==='line'?'\n':s==='space'?' ':'';
- document.getElementById('repOut').innerText=Array(n).fill(t).join(sep);
-}
-/* QR */
-function makeQR(){
- const out=document.getElementById('qrOut');out.innerHTML='';
- document.getElementById('qrIn').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach((t,i)=>{
-  const src=`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(t)}`;
-  const d=document.createElement('div');d.className='card';
-  d.innerHTML=`<img src="${src}"><small>${t.slice(0,40)}</small>`;
-  const a=document.createElement('a');a.href=src;a.download=`qr_${i+1}.png`;a.target='_blank';a.textContent='⬇️ ডাউনলোড';d.appendChild(a);out.appendChild(d);
- });
-}
+function setCat(el){document.querySelectorAll('.cat').forEach(function(c){c.classList.remove('active')});el.classList.add('active');filterTools()}
+function filterTools(){var q=document.getElementById('search').value.toLowerCase();var cat=document.querySelector('.cat.active').dataset.cat;
+ document.querySelectorAll('.tool-card').forEach(function(c){var okCat=(cat==='all'||c.dataset.cat===cat);var okQ=c.dataset.title.includes(q);c.style.display=(okCat&&okQ)?'flex':'none'})}
+function showToast(msg){var d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function copyText(t){if(!t) return; if(navigator.clipboard) navigator.clipboard.writeText(t); showToast('কপি হয়েছে ✅')}
+function sharePage(){if(navigator.share){navigator.share({title:'Automation Tools BD',text:'১২টা ফ্রি অটোমেশন টুলস — WhatsApp, Caption, চাকরির ছবি, QR, ইনভয়েস সব একসাথে!'})}else{showToast('লিংকটা কপি করে Facebook / Telegram-এ শেয়ার করো — এটাই ভাইরাল হওয়ার শুরু!')}}
+// WA
+function genWA(){var msg=encodeURIComponent(document.getElementById('waMsg').value);var nums=document.getElementById('waNums').value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);var out=document.getElementById('waOut');
+ if(!nums.length){out.innerText='আগে অন্তত একটা নাম্বার দাও।';return}
+ out.innerHTML=nums.map(function(n){var clean=n.replace(/\D/g,''); if(clean.startsWith('01')) clean='88'+clean; var link='https://wa.me/'+clean+'?text='+msg; return '<div style="margin:8px 0"><b>'+n+'</b> — <a href="'+link+'" target="_blank" style="color:var(--green);font-weight:700">মেসেজ পাঠাও ↗</a><br><small>'+link+'</small></div>'}).join('')}
+// Caption
+var CAPS={business:["🔥 অফার! অফার! {t} এখন স্পেশাল প্রাইসে!\nঅর্ডার করতে ইনবক্স করুন 📩 ক্যাশ অন ডেলিভারি সারাদেশে।","✨ নতুন এসেছে {t}!\nকোয়ালিটি দেখলেই বুঝবেন কেন সবাই নিচ্ছে। স্টক সীমিত!"],food:["😋 আজকের স্পেশাল {t}!\nএকবার খেলেই বারবার অর্ডার করবেন। হোম ডেলিভারি চলছে।","🍽️ {t} — স্বাদে সেরা, দামে সাশ্রয়ী! অর্ডার করুন এখনই।"],fashion:["👗 {t} — এই সিজনের ট্রেন্ড!\nনিজেকে সাজান নতুন লুকে। অর্ডার করতে ইনবক্স করুন।","✨ {t} কালেকশন লাইভ! প্রিমিয়াম কোয়ালিটি, বাজেট প্রাইস।"],islamic:["🤲 আলহামদুলিল্লাহ — {t}\nআল্লাহ আমাদের সবাইকে হালাল রিজিক দান করুন। আমিন।","☪️ {t} — জুম্মা মোবারক সবাইকে। দোয়ায় রাখবেন।"],motivation:["💪 {t} — হাল ছাড়লেই হার!\nআজকের ছোট চেষ্টাই আগামীকালের বড় সাফল্য।","🚀 {t}\nসফল মানুষরাও একদিন শুরু করেছিল শূন্য থেকে। তুমিও পারবে।"],funny:["😂 {t} — হাসতে হাসতে পেট ব্যথা!\nবন্ধুদের ট্যাগ দাও, তারাও হাসুক।","🤣 {t}\nএটা দেখে হাসি আটকাতে পারলে তুমি লিজেন্ড!"]};
+var HASH={business:"#onlineshopbd #bangladesh #offer #discount #shopnow",food:"#foodie #bangladeshifood #yummy #foodlover",fashion:"#fashionbd #style #newcollection #trending",islamic:"#islam #deen #alhamdulillah #jummah",motivation:"#motivation #success #neverquit #bangladesh",funny:"#funny #comedy #viral #fun"};
+function genCaption(){var c=document.getElementById('capCat').value;var t=document.getElementById('capTopic').value||'আমাদের প্রোডাক্ট';var arr=CAPS[c].map(function(x){return x.replace(/\{t\}/g,t)+'\n\n'+HASH[c]});document.getElementById('capOut').innerText=arr.join('\n\n---\n\n')}
+// YT
+function genYT(){var k=document.getElementById('ytKey').value;var titles=[k+' | সম্পূর্ণ গাইড ২০২৬',k+' — মাত্র ৭ দিনে রেজাল্ট!',k+' (Beginner to Pro) | Step by Step',k+' করার ৫টি গোপন টিপস','কেউ বলবে না — '+k+' এর আসল সত্য',k+' | নতুনদের জন্য সহজ বাংলা টিউটোরিয়াল'];document.getElementById('ytOut').innerText='📌 TITLES:\n'+titles.map(function(t,i){return (i+1)+'. '+t}).join('\n')+'\n\n📝 DESCRIPTION:\nআসসালামু আলাইকুম! আজকের ভিডিওতে জানবেন '+k+' সম্পর্কে A to Z.\n\n⏰ টাইমস্ট্যাম্প:\n00:00 Intro\n01:20 মূল আলোচনা\n05:40 টিপস\n\n👍 ভিডিও ভালো লাগলে Like, Comment ও Subscribe করুন।\n\n🏷️ TAGS:\n'+k+', bangla tutorial, bd, 2026, tips and tricks'}
+// Photo
+var imgObj=null;
+document.getElementById('photoFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){imgObj=new Image();imgObj.onload=drawPhoto;imgObj.src=ev.target.result};r.readAsDataURL(f)});
+function drawPhoto(){var type=document.getElementById('photoType').value.split('x');var w=+type[0],h=+type[1];var cv=document.getElementById('photoCanvas');cv.width=w;cv.height=h;var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);if(imgObj){var s=Math.max(w/imgObj.width,h/imgObj.height);var nw=imgObj.width*s,nh=imgObj.height*s;ctx.drawImage(imgObj,(w-nw)/2,(h-nh)/2,nw,nh)}var q=document.getElementById('photoQ').value/100;document.getElementById('qVal').innerText=document.getElementById('photoQ').value+'%';cv.toBlob(function(b){if(b)document.getElementById('photoInfo').innerText='সাইজ: '+w+'×'+h+' • ফাইল: '+(b.size/1024).toFixed(1)+' KB'},'image/jpeg',q)}
+function downloadPhoto(){var q=document.getElementById('photoQ').value/100;var a=document.createElement('a');a.download='autotools-photo.jpg';a.href=document.getElementById('photoCanvas').toDataURL('image/jpeg',q);a.click()}
+// QR
+function genQR(){var box=document.getElementById('qrBox');box.innerHTML='';try{new QRCode(box,{text:document.getElementById('qrText').value||' ',width:200,height:200})}catch(e){box.innerText='QR লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করে আবার চেষ্টা করো।'}}
+// Text
+function textStats(){var v=document.getElementById('textIn').value;var words=v.trim()?v.trim().split(/\s+/).length:0;document.getElementById('textStat').innerText='Words: '+words+' • Characters: '+v.length+' • Lines: '+(v?v.split(/\n/).length:0)+' • Reading: '+(words/200).toFixed(1)+' min'}
+function textOp(op){var el=document.getElementById('textIn');var v=el.value;if(op==='upper')v=v.toUpperCase();if(op==='lower')v=v.toLowerCase();if(op==='title')v=v.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()});if(op==='dupe')v=[...new Set(v.split(/\n/))].join('\n');el.value=v;textStats()}
+// Money
+function calcMoney(){var amt=+document.getElementById('moneyAmt').value||0;var rate=+document.getElementById('moneyType').value;var fee=Math.ceil(amt*rate/100);document.getElementById('moneyOut').innerText='💰 পরিমাণ: '+amt.toLocaleString()+' টাকা\n💸 চার্জ ('+rate+'%): '+fee+' টাকা\n✅ মোট লাগবে: '+(amt+fee).toLocaleString()+' টাকা\n📥 রিসিভার পাবে: '+amt.toLocaleString()+' টাকা'}
+// Invoice
+function genInvoice(){var shop=document.getElementById('invShop').value,cust=document.getElementById('invCust').value;var lines=document.getElementById('invItems').value.split(/\n/).filter(Boolean);var total=0;var rows=lines.map(function(l){var p=l.split(',');var name=p[0]||'',price=+p[1]||0,qty=+p[2]||1;total+=price*qty;return name+' — '+price+' × '+qty+' = '+(price*qty)+' টাকা'});var disc=+document.getElementById('invDisc').value||0,adv=+document.getElementById('invAdv').value||0;document.getElementById('invOut').innerText=shop+'\nতারিখ: '+new Date().toLocaleDateString('bn-BD')+'\nকাস্টমার: '+cust+'\n--------------------------\n'+rows.join('\n')+'\n--------------------------\nমোট: '+total+' টাকা\nডিসকাউন্ট: -'+disc+' টাকা\nঅগ্রিম: -'+adv+' টাকা\nবাকি: '+(total-disc-adv)+' টাকা\n\nধন্যবাদ! আবার আসবেন 😊'}
+// Password
+function genPass(){var len=+document.getElementById('pwLen').value;var chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*';var out='';for(var i=0;i<len;i++)out+=chars[Math.floor(Math.random()*chars.length)];document.getElementById('pwOut').innerText=out}
+// Age
+(function(){var t=new Date();document.getElementById('targetDate').value=t.toISOString().slice(0,10)})();
+function calcAge(){var d=document.getElementById('dob').value,t=document.getElementById('targetDate').value;if(!d||!t){document.getElementById('ageOut').innerText='দুটো তারিখই দাও।';return}var a=new Date(d),b=new Date(t);var y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),dd=b.getDate()-a.getDate();if(dd<0){m--;dd+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}document.getElementById('ageOut').innerText='তোমার বয়স: '+y+' বছর, '+m+' মাস, '+dd+' দিন\n\n'+(y>=18&&y<=30?'✅ সাধারণ সরকারি চাকরির বয়সসীমার (১৮–৩০) মধ্যে আছো।':'ℹ️ সাধারণ সীমা ১৮–৩০ বছর — সার্কুলার অনুযায়ী যাচাই করো।')}
+// CGPA
+function calcCGPA(){var lines=document.getElementById('cgpaIn').value.split(/\n/).filter(Boolean);var tw=0,tc=0;lines.forEach(function(l){var p=l.split(',');tw+=(+p[0]||0)*(+p[1]||0);tc+=(+p[1]||0)});document.getElementById('cgpaOut').innerText=tc?('তোমার CGPA: '+(tw/tc).toFixed(2)+' / 4.00\nমোট ক্রেডিট: '+tc):'সঠিক ফরম্যাটে দাও: 3.75,3'}
+// Bio
+var BIOS={attitude:["👑 নিজের নিয়মে চলি, কারো কপি না।","🔥 Attitude আমার স্টাইল, Silence আমার অস্ত্র।","😎 আমি বদলাইনি, শুধু নিজেকে চিনেছি।"],islamic:["🤲 আলহামদুলিল্লাহ সব অবস্থায়।","☪️ দুনিয়া ক্ষণস্থায়ী, আখিরাত চিরস্থায়ী।","🌙 আল্লাহর ওপর ভরসাই আমার শক্তি।"],professional:["💼 Entrepreneur | Online Business BD\n📩 অর্ডার / যোগাযোগ: ইনবক্স করুন","🚀 Digital Marketer | Helping brands grow online","🛍️ Trusted Online Shop — Quality First, Delivery All Over BD"],funny:["😂 খাওয়া আর ঘুম — এই দুইটায় PhD করেছি।","🤣 মা বলে আমি স্পেশাল, বন্ধুরা বলে পাগল।","😜 সিরিয়াস হওয়ার বয়স এখনো হয়নি!"]};
+function genBio(){var m=document.getElementById('bioMood').value;document.getElementById('bioOut').innerText=BIOS[m].join('\n\n---\n\n')}
+genQR();
 </script>
 </body>
 </html>
