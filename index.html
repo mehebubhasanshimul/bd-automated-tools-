@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD Automation Tools — Cyber Team Help</title>
+<meta name="description" content="ফ্রি অটোমেশন টুলস: ব্যাচ ইমেজ কমপ্রেসর, WhatsApp লিংক জেনারেটর, টেক্সট অটোমেশন, QR জেনারেটর — Powered by Cyber Team Help">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0e17;color:#e6edf3;min-height:100vh}
+header{background:linear-gradient(135deg,#0d2137,#0a0e17);padding:28px 16px;text-align:center;border-bottom:2px solid #00e5ff}
+header h1{font-size:28px;color:#00e5ff;letter-spacing:1px}
+header p{color:#8b949e;margin-top:6px;font-size:14px}
+.badge{display:inline-block;background:#00e5ff;color:#00131a;font-weight:700;border-radius:20px;padding:2px 12px;font-size:12px;margin-top:10px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px;background:#0d1117;position:sticky;top:0;z-index:9}
+nav button{background:#161b22;color:#e6edf3;border:1px solid #30363d;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button.active{background:#00e5ff;color:#00131a;font-weight:700;border-color:#00e5ff}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+section{display:none;background:#0d1117;border:1px solid #21262d;border-radius:14px;padding:20px}
+section.active{display:block}
+h2{color:#00e5ff;font-size:20px;margin-bottom:8px}
+.sub{color:#8b949e;font-size:13px;margin-bottom:16px}
+label{display:block;font-size:13px;color:#c9d1d9;margin:12px 0 5px}
+input,select,textarea{width:100%;background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:8px;padding:10px;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.btn{background:#00e5ff;color:#00131a;border:none;padding:12px 18px;border-radius:9px;font-weight:700;cursor:pointer;font-size:15px;margin-top:14px;width:100%}
+.btn:active{transform:scale(.98)}
+.btn2{background:#21262d;color:#e6edf3;border:1px solid #30363d;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px;margin-top:8px}
+.out{background:#010409;border:1px dashed #30363d;border-radius:9px;padding:12px;margin-top:14px;font-size:14px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;text-align:center}
+.card img{max-width:100%;border-radius:6px}
+.card a{display:inline-block;margin-top:8px;background:#00e5ff;color:#00131a;text-decoration:none;font-weight:700;font-size:12px;padding:6px 10px;border-radius:6px}
+.card small{color:#8b949e;display:block;margin-top:5px}
+footer{text-align:center;color:#8b949e;font-size:12px;padding:22px}
+footer b{color:#00e5ff}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stats span{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:4px 11px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ BD AUTOMATION TOOLS</h1>
+<p>এক ক্লিকে ঘণ্টার কাজ — সব টুল ১০০% ফ্রি, কোনো সার্ভারে ফাইল যায় না</p>
+<span class="badge">POWERED BY CYBER TEAM HELP</span>
+</header>
+<nav>
+<button class="active" data-t="img">🖼️ ইমেজ অটোমেশন</button>
+<button data-t="wa">💬 WhatsApp লিংক</button>
+<button data-t="txt">📝 টেক্সট অটোমেশন</button>
+<button data-t="rep">🔁 টেক্সট রিপিটার</button>
+<button data-t="qr">📱 QR জেনারেটর</button>
+</nav>
+<main>
+
+<!-- IMAGE AUTOMATION -->
+<section id="img" class="active">
+<h2>🖼️ ব্যাচ ইমেজ কমপ্রেসর + রিসাইজার</h2>
+<p class="sub">একসাথে অনেক ছবি সিলেক্ট করুন — চাকরির ছবি (300×300), সিগনেচার (300×80) বা কাস্টম সাইজে রিসাইজ + নির্দিষ্ট KB-তে কমপ্রেস হয়ে যাবে।</p>
+<label>ছবি সিলেক্ট করুন (একাধিক)</label>
+<input type="file" id="imgFiles" accept="image/*" multiple>
+<div class="row">
+<div><label>প্রিসেট সাইজ</label>
+<select id="imgPreset">
+<option value="300x300">চাকরির ছবি — 300×300</option>
+<option value="300x80">সিগনেচার — 300×80</option>
+<option value="600x600">600×600</option>
+<option value="passport">পাসপোর্ট — 413×531</option>
+<option value="custom">কাস্টম</option>
+<option value="none">শুধু কমপ্রেস (সাইজ একই)</option>
+</select></div>
+<div><label>কাস্টম Width × Height</label>
+<div class="row"><input type="number" id="imgW" placeholder="Width"><input type="number" id="imgH" placeholder="Height"></div></div>
+<div><label>টার্গেট সাইজ (KB)</label><input type="number" id="imgKB" value="100"></div>
+</div>
+<button class="btn" onclick="processImages()">⚡ সব ছবি প্রসেস করুন</button>
+<div class="grid" id="imgOut"></div>
+</section>
+
+<!-- WHATSAPP LINK -->
+<section id="wa">
+<h2>💬 WhatsApp নম্বর → লিংক অটোমেশন</h2>
+<p class="sub">অনলাইন সেলারদের জন্য: একসাথে অনেক নম্বর পেস্ট করুন, প্রতিটার ক্লিক-টু-চ্যাট লিংক তৈরি হয়ে যাবে। মেসেজও সেট করে দেওয়া যাবে।</p>
+<label>মোবাইল নম্বর (প্রতি লাইনে একটা, 01XXXXXXXXX)</label>
+<textarea id="waNums" placeholder="01712345678&#10;01812345678"></textarea>
+<label>রেডি মেসেজ (ঐচ্ছিক)</label>
+<input id="waMsg" placeholder="আসসালামু আলাইকুম, আমি অর্ডার করতে চাই">
+<button class="btn" onclick="makeWaLinks()">⚡ লিংক তৈরি করুন</button>
+<div style="margin-top:10px"><button class="btn2" onclick="copyOut('waOut')">📋 সব লিংক কপি</button></div>
+<div class="out" id="waOut">এখানে লিংক আসবে…</div>
+</section>
+
+<!-- TEXT AUTOMATION -->
+<section id="txt">
+<h2>📝 টেক্সট অটোমেশন</h2>
+<p class="sub">ডুপ্লিকেট লাইন বাদ, সাজানো, প্রতি লাইনে প্রিফিক্স/সাফিক্স যোগ, ইমেইল/নম্বর/লিংক আলাদা করা — সব এক ক্লিকে।</p>
+<textarea id="txtIn" placeholder="এখানে টেক্সট পেস্ট করুন…"></textarea>
+<div class="stats" id="txtStats"><span>শব্দ: 0</span><span>অক্ষর: 0</span><span>লাইন: 0</span></div>
+<div class="row">
+<div><label>প্রতি লাইনের আগে (Prefix)</label><input id="pre" placeholder="যেমন: ✅ "></div>
+<div><label>প্রতি লাইনের পরে (Suffix)</label><input id="suf" placeholder="যেমন: ."></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn2" onclick="txtOp('dedupe')">ডুপ্লিকেট বাদ</button>
+<button class="btn2" onclick="txtOp('sort')">A→Z সাজান</button>
+<button class="btn2" onclick="txtOp('noempty')">খালি লাইন বাদ</button>
+<button class="btn2" onclick="txtOp('upper')">UPPERCASE</button>
+<button class="btn2" onclick="txtOp('lower')">lowercase</button>
+<button class="btn2" onclick="txtOp('prefix')">Prefix/Suffix যোগ</button>
+<button class="btn2" onclick="txtOp('emails')">ইমেইল আলাদা করুন</button>
+<button class="btn2" onclick="txtOp('phones')">নম্বর আলাদা করুন</button>
+<button class="btn2" onclick="txtOp('links')">লিংক আলাদা করুন</button>
+<button class="btn2" onclick="copyOut('txtIn')">📋 কপি</button>
+</div>
+</section>
+
+<!-- REPEATER -->
+<section id="rep">
+<h2>🔁 টেক্সট রিপিটার</h2>
+<p class="sub">একই টেক্সট শতবার কপি-পেস্টের ঝামেলা শেষ — সংখ্যা দিন, অটো তৈরি।</p>
+<label>টেক্সট</label>
+<input id="repTxt" placeholder="যেমন: ভালোবাসা ❤️">
+<div class="row">
+<div><label>কতবার</label><input type="number" id="repN" value="100"></div>
+<div><label>আলাদা হবে</label>
+<select id="repSep"><option value="line">প্রতি লাইনে</option><option value="space">স্পেস দিয়ে</option><option value="none">জোড়া লাগিয়ে</option></select></div>
+</div>
+<button class="btn" onclick="doRepeat()">⚡ তৈরি করুন</button>
+<div style="margin-top:10px"><button class="btn2" onclick="copyOut('repOut')">📋 কপি</button></div>
+<div class="out" id="repOut">এখানে আসবে…</div>
+</section>
+
+<!-- QR -->
+<section id="qr">
+<h2>📱 ব্যাচ QR কোড জেনারেটর</h2>
+<p class="sub">প্রতি লাইনে একটা করে লিংক/টেক্সট দিন — প্রতিটার আলাদা QR কোড তৈরি হয়ে যাবে, ডাউনলোডও করা যাবে।</p>
+<textarea id="qrIn" placeholder="https://example.com&#10;আপনার দোকানের নাম"></textarea>
+<button class="btn" onclick="makeQR()">⚡ QR তৈরি করুন</button>
+<div class="grid" id="qrOut"></div>
+</section>
+
+</main>
+<footer>Developed by <b>MEHEBUB HASAN SHIMUL</b> • <b>CYBER TEAM HELP</b><br>BD Automation Tools — সব টুল আপনার ব্রাউজারেই চলে, কোনো ডাটা সার্ভারে যায় না।</footer>
+
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');
+});
+function copyOut(id){const el=document.getElementById(id);const t=el.tagName==='TEXTAREA'||el.tagName==='INPUT'?el.value:el.innerText;navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে ✅'));}
+/* IMAGE */
+async function processImages(){
+ const files=document.getElementById('imgFiles').files;const out=document.getElementById('imgOut');out.innerHTML='';
+ if(!files.length)return alert('আগে ছবি সিলেক্ট করুন');
+ let preset=document.getElementById('imgPreset').value,W,H;
+ if(preset==='passport'){W=413;H=531}else if(preset==='custom'){W=+document.getElementById('imgW').value;H=+document.getElementById('imgH').value}
+ else if(preset!=='none'){[W,H]=preset.split('x').map(Number)}
+ const targetKB=+document.getElementById('imgKB').value||100;
+ for(const f of files){
+   const bmp=await createImageBitmap(f);
+   const w=W||bmp.width,h=H||bmp.height;
+   const c=document.createElement('canvas');c.width=w;c.height=h;
+   c.getContext('2d').drawImage(bmp,0,0,w,h);
+   let q=0.92,blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+   while(blob.size>targetKB*1024&&q>0.08){q-=0.08;blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));}
+   const url=URL.createObjectURL(blob);
+   const d=document.createElement('div');d.className='card';
+   d.innerHTML=`<img src="${url}"><small>${w}×${h} • ${(blob.size/1024).toFixed(1)} KB</small>`;
+   const a=document.createElement('a');a.href=url;a.download='bdtool_'+f.name.replace(/\.\w+$/,'')+'.jpg';a.textContent='⬇️ ডাউনলোড';d.appendChild(a);out.appendChild(d);
+ }
+}
+/* WHATSAPP */
+function makeWaLinks(){
+ const msg=encodeURIComponent(document.getElementById('waMsg').value.trim());
+ const lines=document.getElementById('waNums').value.split('\n').map(s=>s.replace(/\D/g,'')).filter(Boolean);
+ const links=lines.map(n=>{let num=n;if(num.startsWith('01'))num='88'+num;return `https://wa.me/${num}${msg?'?text='+msg:''}`;});
+ document.getElementById('waOut').innerText=links.length?links.join('\n'):'কোনো সঠিক নম্বর পাইনি';
+}
+/* TEXT */
+const ta=document.getElementById('txtIn');
+ta.addEventListener('input',()=>{const v=ta.value;document.getElementById('txtStats').innerHTML=
+ `<span>শব্দ: ${v.trim()?v.trim().split(/\s+/).length:0}</span><span>অক্ষর: ${v.length}</span><span>লাইন: ${v?v.split('\n').length:0}</span>`;});
+function txtOp(op){
+ let v=ta.value;let lines=v.split('\n');
+ if(op==='dedupe')v=[...new Set(lines)].join('\n');
+ if(op==='sort')v=lines.sort().join('\n');
+ if(op==='noempty')v=lines.filter(l=>l.trim()).join('\n');
+ if(op==='upper')v=v.toUpperCase();
+ if(op==='lower')v=v.toLowerCase();
+ if(op==='prefix'){const p=document.getElementById('pre').value,s=document.getElementById('suf').value;v=lines.map(l=>p+l+s).join('\n');}
+ if(op==='emails')v=(v.match(/[\w.+-]+@[\w-]+\.[\w.]+/g)||[]).join('\n')||'ইমেইল পাইনি';
+ if(op==='phones')v=(v.match(/01[3-9]\d{8}/g)||[]).join('\n')||'নম্বর পাইনি';
+ if(op==='links')v=(v.match(/https?:\/\/[^\s]+/g)||[]).join('\n')||'লিংক পাইনি';
+ ta.value=v;ta.dispatchEvent(new Event('input'));
+}
+/* REPEATER */
+function doRepeat(){
+ const t=document.getElementById('repTxt').value,n=Math.min(+document.getElementById('repN').value||0,10000),s=document.getElementById('repSep').value;
+ const sep=s==='line'?'\n':s==='space'?' ':'';
+ document.getElementById('repOut').innerText=Array(n).fill(t).join(sep);
+}
+/* QR */
+function makeQR(){
+ const out=document.getElementById('qrOut');out.innerHTML='';
+ document.getElementById('qrIn').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach((t,i)=>{
+  const src=`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(t)}`;
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<img src="${src}"><small>${t.slice(0,40)}</small>`;
+  const a=document.createElement('a');a.href=src;a.download=`qr_${i+1}.png`;a.target='_blank';a.textContent='⬇️ ডাউনলোড';d.appendChild(a);out.appendChild(d);
+ });
+}
+</script>
+</body>
+</html>
