@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
+<meta name="description" content="BD Automated Tools — WhatsApp Bulk, Caption, চাকরির ছবি রিসাইজ, QR, Invoice সহ ১২+ ফ্রি অটোমেশন টুলস। সব ডাটা তোমার ব্রাউজারেই থাকে — কোথাও আপলোড বা ইনডেক্স হয় না। Developer: MEHEBUB HASAN SHIMUL"/>
 <title>Automation Tools — ভাইরাল অটোমেশন টুলস হাব</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -72,10 +73,49 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:10px;bo
 input[type=range]{width:100%}
 canvas{max-width:100%}
 footer{max-width:1180px;margin:0 auto;padding:24px 18px 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+/* ===== Premium / Ads / Pro UI ===== */
+:root{--gold:#d97706;--gold2:#f59e0b;--goldbg:#fffbeb}
+@media(prefers-color-scheme:dark){:root{--gold:#fbbf24;--goldbg:#291a02}}
+.pill.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(217,119,6,.35)}
+.tool-card{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.tool-card:hover{box-shadow:0 12px 28px rgba(15,26,46,.10);transform:translateY(-2px)}
+.pro-flag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;letter-spacing:.04em}
+.ad-slot{max-width:1180px;margin:18px auto 0;padding:0 18px}
+.ad-box{border:1.5px dashed var(--line);border-radius:16px;background:var(--bg2);min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;text-align:center;color:var(--muted)}
+.ad-box b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ad-box span{font-size:13.5px}
+.ad-box.live{border-style:solid;border-color:var(--line);background:var(--card);padding:8px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plan.pro{border:2px solid var(--gold);background:var(--goldbg);position:relative}
+.plan .price{font-family:"Plus Jakarta Sans",sans-serif;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.plan .price small{font-size:14px;color:var(--muted);font-weight:600}
+.plan ul{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:7px;font-size:14.5px}
+.plan ul li::before{content:"✓ ";color:var(--green);font-weight:800}
+.plan ul li.no::before{content:"✕ ";color:var(--red)}
+.plan .btn{margin-top:auto;text-align:center}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 6px 18px rgba(217,119,6,.35)}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+@media(max-width:700px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.svc .ic{font-size:26px;line-height:1}
+.svc h4{margin:0 0 4px;font-size:16.5px}.svc p{margin:0;color:var(--muted);font-size:14px}
+.svc .pr{margin-left:auto;font-weight:800;color:var(--gold);white-space:nowrap;font-size:15px}
+.privacy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.privacy-grid{grid-template-columns:1fr}}
+.priv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.priv .ic{font-size:26px}.priv h4{margin:8px 0 4px}.priv p{margin:0;color:var(--muted);font-size:14.5px}
+.dev-card{background:#0f1a2e;color:#fff;border-radius:24px;padding:28px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.dev-card:after{content:"";position:absolute;right:-50px;bottom:-60px;width:200px;height:200px;background:#d97706;border-radius:50%;opacity:.22}
+.dev-avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#059669);display:grid;place-items:center;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:30px;color:#fff;flex-shrink:0;border:3px solid rgba(255,255,255,.35)}
+.dev-card h3{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:24px;letter-spacing:.01em}
+.dev-card .role{color:#fbbf24;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.dev-card p{color:#cbd5e1;margin:6px 0 0;max-width:640px;font-size:15px;position:relative;z-index:1}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in"><div class="logo">AUTO<span>TOOLS</span> • BD</div><div class="top-actions"><a class="pill" href="#tools">সব টুলস</a><a class="pill primary" href="#income">ইনকাম প্ল্যান</a></div></div></header>
+<header class="topbar"><div class="topbar-in"><div class="logo">AUTO<span>TOOLS</span> • BD</div><div class="top-actions"><a class="pill" href="#tools">সব টুলস</a><a class="pill gold" href="#premium">👑 Premium</a><a class="pill primary" href="#income">ইনকাম প্ল্যান</a></div></div></header>
 
 <section class="hero">
 <div class="hero-grid">
@@ -84,7 +124,8 @@ footer{max-width:1180px;margin:0 auto;padding:24px 18px 40px;color:var(--muted);
 <h1>এক অ্যাপে ১২টা<br><em>অটোমেশন টুলস</em><br>যেগুলো মানুষ প্রতিদিন খোঁজে</h1>
 <p>WhatsApp বাল্ক মেসেজ, ক্যাপশন জেনারেটর, চাকরির ছবি রিসাইজ, QR, ইনভয়েস, পাসওয়ার্ড — সব কাজ এখন ১ ক্লিকে। শেয়ার করলেই ভাইরাল, ট্রাফিক মানেই ইনকাম।</p>
 <div class="stats"><div class="stat"><b>12</b><span>লাইভ টুলস</span></div><div class="stat"><b>0 টাকা</b><span>ব্যবহার খরচ</span></div><div class="stat"><b>2 in 1</b><span>App + Website</span></div><div class="stat"><b>24/7</b><span>অটোমেশন</span></div></div>
-<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><a href="#tools" style="background:#fff;color:#0f172a;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">🚀 টুলস ব্যবহার করো</a><button onclick="sharePage()" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer">শেয়ার করে ভাইরাল করো</button></div>
+<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><a href="#tools" style="background:#fff;color:#0f172a;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">🚀 টুলস ব্যবহার করো</a><a href="#premium" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">👑 Premium সার্ভিস</a><button onclick="sharePage()" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer">শেয়ার করে ভাইরাল করো</button></div>
+<p style="margin-top:14px;font-size:13.5px;color:#94a3b8;position:relative;z-index:1">Developed by <b style="color:#fbbf24">MEHEBUB HASAN SHIMUL</b> • 🔒 তোমার ডাটা ব্রাউজারেই থাকে — সার্ভারে যায় না, ইনডেক্স হয় না</p>
 </div>
 <div class="hero-side">
 <div class="mini money"><h3>💰 ইনকাম কীভাবে হবে?</h3><p><b>ওয়েবসাইটে AdSense + অ্যাপে AdMob</b> — প্রতিদিন ১,০০০ ভিজিটর = আনুমানিক $3–$12। ফেসবুক পেজ/গ্রুপ থেকে ট্রাফিক আনলেই শুরু। নিচে পুরো প্ল্যান দেওয়া আছে।</p></div>
@@ -93,6 +134,8 @@ footer{max-width:1180px;margin:0 auto;padding:24px 18px 40px;color:var(--muted);
 </div>
 </div>
 </section>
+
+<div class="ad-slot"><div class="ad-box" data-ad-slot="top-leaderboard"><b>Advertisement • Google AdSense</b><span>এখানে AdSense বিজ্ঞাপন দেখাবে — সেটআপ গাইড নিচের <a href="#ads-setup" style="font-weight:700;text-decoration:underline">Ads সেকশনে</a></span></div></div>
 
 <div class="searchbar"><input id="search" type="text" placeholder="🔍 টুল খুঁজুন — যেমন: whatsapp, caption, qr, cgpa, photo..." oninput="filterTools()"><button class="btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">খুঁজুন</button></div>
 <div class="cats" id="cats">
@@ -115,7 +158,7 @@ footer{max-width:1180px;margin:0 auto;padding:24px 18px 40px;color:var(--muted);
 <h3>💬 WhatsApp Bulk Message Link Generator</h3><p class="desc">দোকান/অনলাইন বিজনেসের জন্য সেরা অটোমেশন। অনেক নাম্বারে একই মেসেজের লিংক একসাথে বানাও — একে একে ক্লিক করলেই চ্যাট ওপেন হবে।</p>
 <label>তোমার মেসেজ</label><textarea id="waMsg">আসসালামু আলাইকুম! আমাদের নতুন অফার চলছে — আজ অর্ডার করলেই ২০% ছাড়। বিস্তারিত জানতে রিপ্লাই করুন।</textarea>
 <label>মোবাইল নাম্বার (প্রতি লাইনে একটা, 01 দিয়ে)</label><textarea id="waNums" placeholder="01712345678&#10;01812345678&#10;01912345678"></textarea>
-<div style="margin-top:12px" class="row"><button class="btn" onclick="genWA()">⚡ লিংক তৈরি করো</button><button class="btn outline" onclick="copyText(document.getElementById('waOut').innerText)">সব কপি করো</button></div>
+<div style="margin-top:12px" class="row"><button class="btn" onclick="genWA()">⚡ লিংক তৈরি করো</button><button class="btn outline" onclick="copyText(document.getElementById('waOut').innerText)">সব কপি করো</button><button class="btn gold" onclick="proFeature('WhatsApp CSV Export')">👑 CSV Export <span class="pro-flag">PRO</span></button></div>
 <div class="result" id="waOut">এখানে লিংকগুলো আসবে...</div>
 </div>
 
@@ -176,7 +219,7 @@ footer{max-width:1180px;margin:0 auto;padding:24px 18px 40px;color:var(--muted);
 Pant,850,1
 Delivery,60,1</textarea>
 <div class="row"><div><label>ডিসকাউন্ট (টাকা)</label><input type="number" id="invDisc" value="0"></div><div><label>অগ্রিম (টাকা)</label><input type="number" id="invAdv" value="0"></div></div>
-<button class="btn" style="margin-top:12px" onclick="genInvoice()">ইনভয়েস তৈরি করো</button>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="genInvoice()">ইনভয়েস তৈরি করো</button><button class="btn gold" onclick="proFeature('Invoice-এ দোকানের লোগো + PDF')">👑 লোগো + PDF <span class="pro-flag">PRO</span></button></div>
 <div class="result" id="invOut" style="background:#fff;color:#111"></div>
 </div>
 
@@ -216,10 +259,27 @@ Delivery,60,1</textarea>
 
 </div></div></section>
 
+<div class="ad-slot" style="margin-top:0"><div class="ad-box" data-ad-slot="mid-infeed"><b>Advertisement • Google AdSense</b><span>টুলসের নিচে ইন-ফিড বিজ্ঞাপন স্লট — AdSense চালু হলেই এখানে অ্যাড দেখাবে</span></div></div>
+
+<section class="section" id="premium"><h2>👑 Premium সার্ভিস — ফ্রি টুলসের পাওয়ার-আপ</h2><p class="sub">সব বেসিক টুল চিরকাল ফ্রি। যারা ব্যবসা বড় করতে চায়, তাদের জন্য Pro ফিচার আর ডান-ফর-ইউ সার্ভিস — বিকাশ / নগদে পেমেন্ট।</p>
+<div class="plans">
+<div class="plan"><h3 style="margin:0">🆓 Free</h3><div class="price">৳0 <small>/ সবসময়</small></div><ul><li>সব ১২টা টুল আনলিমিটেড</li><li>লগইন ছাড়াই ব্যবহার</li><li>সব ডাটা ডিভাইসেই থাকে</li><li class="no">CSV / Excel Export</li><li class="no">ইনভয়েসে লোগো + PDF</li><li class="no">বিজ্ঞাপন-মুক্ত অভিজ্ঞতা</li></ul><a class="btn outline" href="#tools" style="text-decoration:none">ফ্রি টুলস ব্যবহার করো</a></div>
+<div class="plan pro"><span class="pro-flag" style="position:absolute;top:-11px;right:18px">সবচেয়ে জনপ্রিয়</span><h3 style="margin:0">👑 Pro</h3><div class="price">৳199 <small>/ মাস</small></div><ul><li>Free-এর সবকিছু</li><li>WhatsApp CSV / Excel Export</li><li>ইনভয়েসে দোকানের লোগো + PDF ডাউনলোড</li><li>বিজ্ঞাপন-মুক্ত (No Ads) অভিজ্ঞতা</li><li>নতুন টুলে সবার আগে অ্যাক্সেস</li><li>অগ্রাধিকার সাপোর্ট</li></ul><button class="btn gold" onclick="proUpgrade('Pro — ৳199/মাস')">👑 Pro নিতে চাই</button></div>
+<div class="plan"><h3 style="margin:0">🏢 Business</h3><div class="price">৳499 <small>/ মাস</small></div><ul><li>Pro-এর সবকিছু</li><li>দোকানের জন্য কাস্টম ব্র্যান্ডিং</li><li>WhatsApp ক্যাম্পেইন সেটআপে ছাড়</li><li>টিমের ৫ জন পর্যন্ত ব্যবহার</li><li>মাসিক গ্রোথ রিপোর্ট</li></ul><button class="btn" onclick="proUpgrade('Business — ৳499/মাস')">Business নিতে চাই</button></div>
+</div>
+<div class="svc-grid">
+<div class="svc"><div class="ic">📣</div><div><h4>WhatsApp ক্যাম্পেইন সেটআপ</h4><p>তোমার দোকানের কাস্টমার লিস্ট দিয়ে পুরো ব্রডকাস্ট ক্যাম্পেইন সাজিয়ে দেওয়া হবে।</p></div><span class="pr">৳500 থেকে</span></div>
+<div class="svc"><div class="ic">▶️</div><div><h4>YouTube SEO প্যাকেজ</h4><p>চ্যানেলের ১০টা ভিডিওর Title, Description, Tags ও থাম্বনেইল টেক্সট অপটিমাইজ।</p></div><span class="pr">৳1,000 থেকে</span></div>
+<div class="svc"><div class="ic">🧾</div><div><h4>কাস্টম ইনভয়েস ডিজাইন</h4><p>দোকানের লোগো, নাম ও ঠিকানা দিয়ে নিজস্ব ব্র্যান্ডেড ইনভয়েস টেমপ্লেট।</p></div><span class="pr">৳500 থেকে</span></div>
+<div class="svc"><div class="ic">📄</div><div><h4>চাকরির আবেদন প্যাকেজ</h4><p>ছবি, সিগনেচার ও ডকুমেন্ট সাইজ-পারফেক্ট করে আবেদনের জন্য রেডি প্যাকেজ।</p></div><span class="pr">৳300 থেকে</span></div>
+</div>
+<p class="kbd" style="margin-top:12px">Premium অর্ডার করতে উপরের বাটনে চাপ দাও — পেমেন্ট ও অ্যাক্টিভেশনের বিস্তারিত সেখানেই পাবে।</p>
+</section>
+
 <section class="section" id="income"><h2>💰 ইনকাম প্ল্যান — ট্রাফিক থেকে টাকা</h2><p class="sub">টুল ফ্রি থাকবে, টাকা আসবে বিজ্ঞাপন + সার্ভিস থেকে। এটাই ভাইরাল টুলসের আসল মডেল।</p>
 <div class="playbook">
 <div class="play"><b class="num">1</b><h3>ট্রাফিক আনো</h3><p>প্রতিদিন ১টা টুল নিয়ে Facebook Reels / TikTok-এ ৩০ সেকেন্ডের ভিডিও দাও — “চাকরির ছবি ১ ক্লিকে রিসাইজ!” জাতীয় হুক। পেজ, গ্রুপ আর Telegram চ্যানেলে লিংক শেয়ার করো। টুলগুলো নিজেই শেয়ার-যোগ্য।</p></div>
-<div class="play"><b class="num">2</b><h3>AdSense + AdMob</h3><p>Vercel ওয়েবসাইটে Google AdSense আর অ্যাপে AdMob বসাও। BD ট্রাফিকে প্রতি ১,০০০ ভিজিটে আনুমানিক $3–$12 আয় সম্ভব (নিশ্চিত গ্যারান্টি নয়, ট্রাফিকের মানের ওপর নির্ভর করে)।</p></div>
+<div class="play"><b class="num">2</b><h3>AdSense + AdMob</h3><p>এই পেজে AdSense স্লট <b>রেডি করে দেওয়া আছে</b> (উপরে ও টুলসের নিচে)। শুধু নিজের Publisher ID বসালেই ওয়েবসাইটে বিজ্ঞাপন চলবে, আর APK-তে AdMob। BD ট্রাফিকে প্রতি ১,০০০ ভিজিটে আনুমানিক $3–$12 আয় সম্ভব (গ্যারান্টি নয়, ট্রাফিকের মানের ওপর নির্ভর করে)। সেটআপ: নিচের <a href="#ads-setup" style="font-weight:700;text-decoration:underline">Ads Setup</a> সেকশন।</p></div>
 <div class="play"><b class="num">3</b><h3>প্রিমিয়াম সার্ভিস</h3><p>ফ্রি টুলের পাশে পেইড সার্ভিস রাখো: দোকানের জন্য WhatsApp ক্যাম্পেইন সেটআপ, YouTube SEO প্যাকেজ, ইনভয়েস কাস্টমাইজ — প্রতি কাজ ৫০০–২,০০০ টাকা।</p></div>
 </div>
 <div style="margin-top:14px;overflow:auto"><table><tr><th>সোর্স</th><th>কী লাগবে</th><th>সম্ভাব্য আয়*</th></tr><tr><td>ওয়েবসাইট AdSense</td><td>দৈনিক ১,০০০+ ভিজিট</td><td>$90–$360 / মাস</td></tr><tr><td>অ্যাপ AdMob</td><td>৫,০০০+ ইনস্টল</td><td>$50–$250 / মাস</td></tr><tr><td>স্পন্সর পোস্ট</td><td>পেজে ৫০k+ ফলোয়ার</td><td>৫০০–৫,০০০ টাকা / পোস্ট</td></tr><tr><td>পেইড সার্ভিস</td><td>দোকান/পেজ ক্লায়েন্ট</td><td>৫০০–২,০০০ টাকা / কাজ</td></tr></table><p class="kbd">* আনুমানিক ধারণা, আয় ট্রাফিক ও পরিশ্রমের ওপর নির্ভরশীল।</p></div>
@@ -227,13 +287,31 @@ Delivery,60,1</textarea>
 
 <section class="section" id="deploy"><h2>🚀 App + Vercel Website — Deploy গাইড</h2><p class="sub">এই পেজটাই দুই জায়গায় চলবে। আলাদা করে দুবার বানাতে হবে না।</p>
 <div class="deploy">
-<div class="deploy-card v"><h3>🌐 Vercel Website</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li>এই প্রজেক্টটা GitHub-এ পুশ করো</li><li><code>vercel.com</code> → New Project → Repo সিলেক্ট করো</li><li>Framework: <b>Other / Static</b> → Deploy</li><li>লাইভ লিংক পেয়ে যাবে: <code>your-app.vercel.app</code></li><li>পরে AdSense কোড হেডে বসালেই বিজ্ঞাপন চালু</li></ol></div>
+<div class="deploy-card v"><h3>🌐 Vercel Website</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li>এই প্রজেক্টটা GitHub-এ পুশ করো</li><li><code>vercel.com</code> → New Project → Repo সিলেক্ট করো</li><li>Framework: <b>Other / Static</b> → Deploy</li><li>লাইভ লিংক পেয়ে যাবে: <code>your-app.vercel.app</code></li><li>AdSense স্লট রেডি আছে — শুধু নিজের <code>ca-pub</code> ID বসালেই বিজ্ঞাপন চালু (নিচে Ads Setup দেখো)</li></ol></div>
 <div class="deploy-card a"><h3>📱 Android App</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li>ফোনের Chrome-এ ওয়েবসাইট খোলো</li><li>মেনু (⋮) → <b>Add to Home screen / Install App</b></li><li>হোম স্ক্রিনে আইকন এসে যাবে — অ্যাপের মতোই খুলবে</li><li>Play Store-এ দিতে চাইলে একই সাইটকে <b>TWA / Capacitor</b> দিয়ে APK বানানো যায়</li><li>APK-তে AdMob বসালে অ্যাপ থেকেও ইনকাম</li></ol></div>
 </div>
 <p style="margin-top:12px;color:var(--muted)">নোট: এই Muse পেজটা হলো লাইভ ওয়েব সংস্করণ। GitHub → Vercel ডিপ্লয় আর Play Store-এর APK বিল্ড আলাদা ধাপ — তোমার GitHub/Vercel কানেক্ট করা থাকলে মূল চ্যাটে বললেই সেই ধাপগুলো করে দেওয়া যাবে।</p>
 </section>
 
-<footer>Automation Tools BD — সব টুল ব্রাউজারেই চলে, তোমার ছবি/ডাটা কোনো সার্ভারে যায় না। • বানানো হয়েছে বাংলাদেশি ছাত্র, চাকরিপ্রার্থী ও অনলাইন ব্যবসায়ীদের জন্য।</footer>
+<section class="section" id="ads-setup"><h2>📢 Ads Setup — AdSense (ওয়েব) + AdMob (অ্যাপ)</h2><p class="sub">বিজ্ঞাপনের স্লট পেজে বসানো আছে। চালু করতে মালিকের নিজের Google Publisher ID লাগবে — অন্য কারো ID ব্যবহার করা যায় না, তাই ধাপগুলো এখানে দেওয়া হলো।</p>
+<div class="deploy">
+<div class="deploy-card v"><h3>🌐 Google AdSense — Website</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li><code>adsense.google.com</code>-এ সাইন আপ করে সাইট অ্যাপ্রুভ করাও</li><li>নিজের Publisher ID পাবে: <code>ca-pub-XXXX…</code></li><li>এই ফাইলের নিচের স্ক্রিপ্টে <code>ADSENSE_CLIENT</code>-এ সেই ID বসাও</li><li>দুটি স্লটের <code>data-ad-slot</code> নম্বর AdSense প্যানেল থেকে বসাও</li><li>ব্যস — স্লটগুলো অটো লাইভ বিজ্ঞাপনে বদলে যাবে</li></ol></div>
+<div class="deploy-card a"><h3>📱 Google AdMob — Android App</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li><code>admob.google.com</code>-এ অ্যাপ রেজিস্টার করো</li><li>App ID পাবে: <code>ca-app-pub-XXXX…</code></li><li>APK বিল্ডে (Capacitor/TWA) AdMob প্লাগইন যোগ করো</li><li>Banner + Interstitial Ad Unit ID বসাও</li><li>ওয়েবে AdSense, অ্যাপে AdMob — দুই দিক থেকেই ইনকাম</li></ol></div>
+</div>
+<div class="ad-slot" style="padding:0;margin-top:14px"><div class="ad-box" data-ad-slot="bottom-banner"><b>Advertisement • Google AdSense</b><span>নিচের ব্যানার স্লট — ID বসালেই লাইভ হবে</span></div></div>
+</section>
+
+<section class="section" id="privacy"><h2>🔒 গোপনীয়তা — তোমার ডাটা, তোমার কাছেই</h2><p class="sub">এই টুলসে কোনো সার্ভার নেই। তুমি যা দাও, তা এই ব্রাউজার/ফোনের বাইরে কোথাও যায় না।</p>
+<div class="privacy-grid">
+<div class="priv"><div class="ic">🚫</div><h4>কিছুই আপলোড হয় না</h4><p>ছবি, সিগনেচার, ফোন নাম্বার, ইনভয়েস — সব প্রসেসিং তোমার ডিভাইসেই হয়। কোনো সার্ভারে পাঠানো হয় না।</p></div>
+<div class="priv"><div class="ic">🔍</div><h4>কিছুই ইনডেক্স হয় না</h4><p>তোমার দেওয়া ডাটা কোনো ডাটাবেসে জমা হয় না, সার্চ ইঞ্জিনেও যায় না। পেজ বন্ধ করলেই সব মুছে যায়।</p></div>
+<div class="priv"><div class="ic">🔐</div><h4>পাসওয়ার্ড সম্পূর্ণ লোকাল</h4><p>Password Generator ডিভাইসেই পাসওয়ার্ড বানায় — তৈরি পাসওয়ার্ড কোথাও পাঠানো বা সংরক্ষণ করা হয় না।</p></div>
+</div>
+</section>
+
+<section class="section" id="developer"><div class="dev-card"><div class="dev-avatar">MS</div><div style="position:relative;z-index:1"><div class="role">Developer &amp; Founder</div><h3>MEHEBUB HASAN SHIMUL</h3><p>BD Automated Tools-এর ডেভেলপার। বাংলাদেশি ছাত্র, চাকরিপ্রার্থী ও অনলাইন ব্যবসায়ীদের জন্য ফ্রি অটোমেশন টুল বানানোই লক্ষ্য — যাতে প্রতিদিনের ছোট ছোট কাজ ১ ক্লিকে শেষ হয়, আর সবার জন্য প্রিমিয়াম সার্ভিস থাকে হাতের নাগালে।</p></div></div></section>
+
+<footer>Automation Tools BD — সব টুল ব্রাউজারেই চলে, তোমার ছবি/ডাটা কোনো সার্ভারে যায় না, ইনডেক্সও হয় না। • বানানো হয়েছে বাংলাদেশি ছাত্র, চাকরিপ্রার্থী ও অনলাইন ব্যবসায়ীদের জন্য।<br><br>© 2026 BD Automated Tools • Developed &amp; Maintained by <b style="color:var(--gold)">MEHEBUB HASAN SHIMUL</b></footer>
 
 <script>
 var TOOLS=[
@@ -253,7 +331,7 @@ var TOOLS=[
 var grid=document.getElementById('grid');
 TOOLS.forEach(function(t){
  var b=document.createElement('button');b.className='tool-card';b.dataset.cat=t.cat;b.dataset.title=(t.title+' '+t.desc).toLowerCase();
- b.innerHTML='<div class="icon">'+t.icon+'</div><h3>'+t.title+'</h3><p>'+t.desc+'</p><div class="meta">'+t.tags.map(function(x,i){return '<span class="tag '+(i==0?'red':'green')+'">'+x+'</span>'}).join('')+'</div><span style="font-weight:800;color:var(--green)">টুলটা খোলো →</span>';
+ b.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="icon">'+t.icon+'</div>'+((t.id==='whatsapp'||t.id==='invoice')?'<span class="pro-flag">👑 PRO ফিচার</span>':'')+'</div><h3>'+t.title+'</h3><p>'+t.desc+'</p><div class="meta">'+t.tags.map(function(x,i){return '<span class="tag '+(i==0?'red':'green')+'">'+x+'</span>'}).join('')+'</div><span style="font-weight:800;color:var(--green)">টুলটা খোলো →</span>';
  b.onclick=function(){openTool(t.id)};grid.appendChild(b);
 });
 function openTool(id){
@@ -303,6 +381,24 @@ function calcCGPA(){var lines=document.getElementById('cgpaIn').value.split(/\n/
 // Bio
 var BIOS={attitude:["👑 নিজের নিয়মে চলি, কারো কপি না।","🔥 Attitude আমার স্টাইল, Silence আমার অস্ত্র।","😎 আমি বদলাইনি, শুধু নিজেকে চিনেছি।"],islamic:["🤲 আলহামদুলিল্লাহ সব অবস্থায়।","☪️ দুনিয়া ক্ষণস্থায়ী, আখিরাত চিরস্থায়ী।","🌙 আল্লাহর ওপর ভরসাই আমার শক্তি।"],professional:["💼 Entrepreneur | Online Business BD\n📩 অর্ডার / যোগাযোগ: ইনবক্স করুন","🚀 Digital Marketer | Helping brands grow online","🛍️ Trusted Online Shop — Quality First, Delivery All Over BD"],funny:["😂 খাওয়া আর ঘুম — এই দুইটায় PhD করেছি।","🤣 মা বলে আমি স্পেশাল, বন্ধুরা বলে পাগল।","😜 সিরিয়াস হওয়ার বয়স এখনো হয়নি!"]};
 function genBio(){var m=document.getElementById('bioMood').value;document.getElementById('bioOut').innerText=BIOS[m].join('\n\n---\n\n')}
+// ===== Ads config — মালিক নিজের Google ID বসালেই স্লটগুলো লাইভ হবে =====
+var ADSENSE_CLIENT=''; // যেমন: 'ca-pub-1234567890123456' — খালি থাকলে প্লেসহোল্ডার দেখাবে
+var AD_SLOTS={'top-leaderboard':'','mid-infeed':'','bottom-banner':''}; // AdSense প্যানেলের slot নম্বর
+(function initAds(){
+ if(!ADSENSE_CLIENT) return; // ID না থাকলে কিছু লোড হবে না — কোনো ফেক অ্যাড নয়
+ var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
+ s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADSENSE_CLIENT;
+ document.head.appendChild(s);
+ document.querySelectorAll('[data-ad-slot]').forEach(function(box){
+   var key=box.getAttribute('data-ad-slot');var slotId=AD_SLOTS[key]||'';
+   box.classList.add('live');
+   box.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+ADSENSE_CLIENT+'" data-ad-slot="'+slotId+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+   try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+ });
+})();
+// ===== Premium =====
+function proFeature(name){showToast('👑 "'+name+'" হলো Premium (Pro) ফিচার — নিচের Premium সেকশনে প্ল্যান দেখো!');setTimeout(function(){var el=document.getElementById('premium');if(el)el.scrollIntoView({behavior:'smooth'})},700)}
+function proUpgrade(plan){showToast('👑 '+plan+' — অর্ডার করতে বিকাশ/নগদে পেমেন্টের বিস্তারিত শীঘ্রই এখানে যুক্ত হবে। আগ্রহের জন্য ধন্যবাদ!')}
 genQR();
 </script>
 </body>
