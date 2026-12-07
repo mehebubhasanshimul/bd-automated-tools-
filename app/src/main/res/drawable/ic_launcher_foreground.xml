@@ -1,8 +1,72 @@
-<!-- App logo foreground: Material Icons "bolt" (open source, Apache License 2.0, icons.google.com) -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Futuristic holographic gear + lightning-bolt app icon (BD Automated Tools v2.2).
+     Vector foreground for the adaptive icon; background is @drawable/ic_launcher_background (#0D0E26).
+     Gear ring + bolt, iridescent cyan -> violet -> magenta -> gold gradient. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <group android:scaleX="3.4" android:scaleY="3.4" android:translateX="3.2" android:translateY="3.2">
-        <path android:fillColor="#FFFFFF" android:pathData="M7,2v11h3v9l7,-12h-4l4,-8z"/>
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gear teeth: 8 rounded teeth around the ring -->
+    <group android:rotation="0" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
     </group>
+    <group android:rotation="45" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
+    </group>
+    <group android:rotation="90" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
+    </group>
+    <group android:rotation="135" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
+    </group>
+    <group android:rotation="180" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
+    </group>
+    <group android:rotation="225" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
+    </group>
+    <group android:rotation="270" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
+    </group>
+    <group android:rotation="315" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M49,10 L59,10 L59,22 L49,22 Z">
+            <gradient android:type="linear" android:startX="49" android:startY="10" android:endX="59" android:endY="22" android:startColor="#22D3EE" android:endColor="#A78BFA" />
+        </path>
+    </group>
+    <!-- Gear ring -->
+    <path
+        android:pathData="M54,20 a34,34 0 1,1 -0.01,0"
+        android:strokeWidth="7"
+        android:strokeColor="#7DD3FC"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Lightning bolt (holographic gradient) -->
+    <path android:pathData="M62,24 L38,58 L50,58 L45,88 L71,50 L58,50 Z">
+        <gradient
+            android:type="linear"
+            android:startX="38" android:startY="24"
+            android:endX="71" android:endY="88"
+            android:startColor="#22D3EE"
+            android:centerX="0.5" android:centerY="0.5" android:centerColor="#A78BFA"
+            android:endColor="#FBBF24" />
+    </path>
+    <!-- Sparkles -->
+    <path android:pathData="M25,32 a2.2,2.2 0 1,1 -0.01,0" android:fillColor="#FBBF24" />
+    <path android:pathData="M84,28 a2.2,2.2 0 1,1 -0.01,0" android:fillColor="#22D3EE" />
+    <path android:pathData="M85,80 a2.2,2.2 0 1,1 -0.01,0" android:fillColor="#F472B6" />
 </vector>
