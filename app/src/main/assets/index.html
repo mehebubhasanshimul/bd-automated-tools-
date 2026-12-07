@@ -370,6 +370,16 @@ img,video,canvas{max-width:100%}
 .api-copy:active{transform:scale(.96)}
 .api-copy svg{width:15px;height:15px;flex:none}
 .api-copy.copied{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* ===== v2.5: business ideas grid ===== */
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:820px){.biz-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.biz-grid{grid-template-columns:1fr}}
+.biz-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.biz-ic{font-size:28px;line-height:1}
+.biz-card h3{margin:0;font-size:15.5px}
+.biz-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.biz-pay{font-size:12.5px;font-weight:700;color:var(--green);background:rgba(5,150,105,.1);border-radius:999px;padding:4px 10px;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -388,13 +398,13 @@ img,video,canvas{max-width:100%}
 </div>
 <div class="hero-side">
 <div class="mini money"><h3>💰 ইনকাম কীভাবে হবে?</h3><p><b>ওয়েবসাইটে AdSense + অ্যাপে AdMob</b> — প্রতিদিন ১,০০০ ভিজিটর = আনুমানিক $3–$12। ফেসবুক পেজ/গ্রুপ থেকে ট্রাফিক আনলেই শুরু। নিচে পুরো প্ল্যান দেওয়া আছে।</p></div>
-<div class="mini"><h3>📱 App + Vercel Website — দুটোই</h3><p>এই একই কোড Vercel-এ ডিপ্লয় হবে ওয়েবসাইট হিসেবে, আর PWA হিসেবে ফোনে Install করে অ্যাপের মতো চলবে। নিচে <a href="#deploy" style="font-weight:700;text-decoration:underline">Deploy গাইড</a> দেখো।</p></div>
+<div class="mini"><h3 data-i18n="biz_hero_title">💡 বিজনেস আইডিয়া — ১২টা উপায়</h3><p data-i18n="biz_hero_text">এই টুলসের ট্রাফিক দিয়েই আরও আয় করা যায় — সিভি সার্ভিস থেকে ইউটিউব চ্যানেল। নিচে <a href="#business-ideas" style="font-weight:700;text-decoration:underline">বিজনেস আইডিয়া</a> দেখো।</p></div>
 <div class="mini"><h3>🔥 সবচেয়ে বেশি চাহিদা কোনটায়?</h3><p>1) NID তথ্য যাচাই &nbsp; 2) ডিজিটাল জন্ম নিবন্ধন &nbsp; 3) কলেজ ID কার্ড মেকার &nbsp; 4) চাকরির ছবি রিসাইজার &nbsp; 5) WhatsApp Bulk Link — এই টুলগুলো ফেসবুকে খোঁজে ও শেয়ার হয় সবচেয়ে বেশি। নতুন <a href="#tools" style="font-weight:700;text-decoration:underline">সরকারি ও ID ক্যাটাগরি</a> দেখো।</p></div>
 </div>
 </div>
 </section>
 
-<div class="ad-slot"><div class="ad-box" data-ad-key="top-leaderboard"><b>Advertisement • Google AdSense</b><span>এখানে AdSense বিজ্ঞাপন দেখাবে — সেটআপ গাইড নিচের <a href="#ads-setup" style="font-weight:700;text-decoration:underline">Ads সেকশনে</a></span></div></div>
+<div class="ad-slot"><div class="ad-box" data-ad-key="top-leaderboard"><b>Advertisement • Google AdSense</b><span data-i18n="ad_slot_note">এখানে AdSense বিজ্ঞাপন দেখাবে</span></div></div>
 
 
 <section class="section" id="featured" data-view="home">
@@ -1967,27 +1977,23 @@ Oil 1L,180,2</textarea>
 <section class="section" id="income" data-view="home"><h2>💰 ইনকাম প্ল্যান — ট্রাফিক থেকে টাকা</h2><p class="sub">টুল ফ্রি থাকবে, টাকা আসবে বিজ্ঞাপন + সার্ভিস থেকে। এটাই ভাইরাল টুলসের আসল মডেল।</p>
 <div class="playbook">
 <div class="play"><b class="num">1</b><h3>ট্রাফিক আনো</h3><p>প্রতিদিন ১টা টুল নিয়ে Facebook Reels / TikTok-এ ৩০ সেকেন্ডের ভিডিও দাও — “চাকরির ছবি ১ ক্লিকে রিসাইজ!” জাতীয় হুক। পেজ, গ্রুপ আর Telegram চ্যানেলে লিংক শেয়ার করো। টুলগুলো নিজেই শেয়ার-যোগ্য।</p></div>
-<div class="play"><b class="num">2</b><h3>AdSense + AdMob</h3><p>এই পেজে AdSense স্লট <b>রেডি করে দেওয়া আছে</b> (উপরে ও টুলসের নিচে)। শুধু নিজের Publisher ID বসালেই ওয়েবসাইটে বিজ্ঞাপন চলবে, আর APK-তে AdMob। BD ট্রাফিকে প্রতি ১,০০০ ভিজিটে আনুমানিক $3–$12 আয় সম্ভব (গ্যারান্টি নয়, ট্রাফিকের মানের ওপর নির্ভর করে)। সেটআপ: নিচের <a href="#ads-setup" style="font-weight:700;text-decoration:underline">Ads Setup</a> সেকশন।</p></div>
+<div class="play"><b class="num">2</b><h3>AdSense + AdMob</h3><p data-i18n="income_ads">এই পেজে AdSense স্লট <b>রেডি করে দেওয়া আছে</b> (উপরে ও টুলসের নিচে)। শুধু নিজের Publisher ID বসালেই ওয়েবসাইটে বিজ্ঞাপন চলবে, আর APK-তে AdMob। BD ট্রাফিকে প্রতি ১,০০০ ভিজিটে আনুমানিক $3–$12 আয় সম্ভব (গ্যারান্টি নয়, ট্রাফিকের মানের ওপর নির্ভর করে)।।</p></div>
 <div class="play"><b class="num">3</b><h3>প্রিমিয়াম সার্ভিস</h3><p>ফ্রি টুলের পাশে পেইড সার্ভিস রাখো: দোকানের জন্য WhatsApp ক্যাম্পেইন সেটআপ, YouTube SEO প্যাকেজ, ইনভয়েস কাস্টমাইজ — প্রতি কাজ ৫০০–২,০০০ টাকা। আর <b>প্রতি ইউজারকে ৫টা ফ্রি Premium ট্রায়াল</b> দিলে Pro ফিচার টেস্ট করেই অনেকে ৳১৯৯/মাসের Pro কিনে ফেলে — ট্রায়ালই সবচেয়ে বড় সেলস-মেশিন।</p></div>
 </div>
 <div style="margin-top:14px;overflow:auto"><table><tr><th>সোর্স</th><th>কী লাগবে</th><th>সম্ভাব্য আয়*</th></tr><tr><td>ওয়েবসাইট AdSense</td><td>দৈনিক ১,০০০+ ভিজিট</td><td>$90–$360 / মাস</td></tr><tr><td>অ্যাপ AdMob</td><td>৫,০০০+ ইনস্টল</td><td>$50–$250 / মাস</td></tr><tr><td>স্পন্সর পোস্ট</td><td>পেজে ৫০k+ ফলোয়ার</td><td>৫০০–৫,০০০ টাকা / পোস্ট</td></tr><tr><td>পেইড সার্ভিস</td><td>দোকান/পেজ ক্লায়েন্ট</td><td>৫০০–২,০০০ টাকা / কাজ</td></tr></table><p class="kbd">* আনুমানিক ধারণা, আয় ট্রাফিক ও পরিশ্রমের ওপর নির্ভরশীল।</p></div>
 </section>
 
-<section class="section" id="deploy" data-view="home"><h2>🚀 App + Vercel Website — Deploy গাইড</h2><p class="sub">এই পেজটাই দুই জায়গায় চলবে। আলাদা করে দুবার বানাতে হবে না।</p>
-<div class="deploy">
-<div class="deploy-card v"><h3>🌐 Vercel Website</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li>এই প্রজেক্টটা GitHub-এ পুশ করো</li><li><code>vercel.com</code> → New Project → Repo সিলেক্ট করো</li><li>Framework: <b>Other / Static</b> → Deploy</li><li>লাইভ লিংক পেয়ে যাবে: <code>your-app.vercel.app</code></li><li>AdSense স্লট রেডি আছে — শুধু নিজের <code>ca-pub</code> ID বসালেই বিজ্ঞাপন চালু (নিচে Ads Setup দেখো)</li></ol></div>
-<div class="deploy-card a"><h3>📱 Android App</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li>ফোনের Chrome-এ ওয়েবসাইট খোলো</li><li>মেনু (⋮) → <b>Add to Home screen / Install App</b></li><li>হোম স্ক্রিনে আইকন এসে যাবে — অ্যাপের মতোই খুলবে</li><li>Play Store-এ দিতে চাইলে একই সাইটকে <b>TWA / Capacitor</b> দিয়ে APK বানানো যায়</li><li>APK-তে AdMob বসালে অ্যাপ থেকেও ইনকাম</li></ol></div>
-</div>
-<p style="margin-top:12px;color:var(--muted)">নোট: এই Muse পেজটা হলো লাইভ ওয়েব সংস্করণ। GitHub → Vercel ডিপ্লয় আর Play Store-এর APK বিল্ড আলাদা ধাপ — তোমার GitHub/Vercel কানেক্ট করা থাকলে মূল চ্যাটে বললেই সেই ধাপগুলো করে দেওয়া যাবে।</p>
+
+<section class="section" id="business-ideas" data-view="home">
+<h2 data-i18n="biz_title">💡 বিজনেস আইডিয়া — ১২টা উপায়</h2>
+<p class="sub" data-i18n="biz_sub">টুলসের ট্রাফিক দিয়েই আয় — এই ১২টা আইডিয়া থেকে শুরু করো। প্রতিটায় কী লাগবে আর কত আয় হতে পারে, দেওয়া আছে।</p>
+<div id="bizGrid" class="biz-grid"></div>
+<p class="kbd" data-i18n="biz_note">* আয় আনুমানিক — ট্রাফিক, দক্ষতা আর পরিশ্রমের ওপর নির্ভর করে।</p>
+<div style="padding:0;margin-top:14px"><div class="ad-box" data-ad-key="bottom-banner"><b>Advertisement • Google AdSense</b><span>নিচের ব্যানার স্লট — ID বসালেই লাইভ হবে</span></div></div>
 </section>
 
-<section class="section" id="ads-setup" data-view="home"><h2>📢 Ads Setup — AdSense (ওয়েব) + AdMob (অ্যাপ)</h2><p class="sub">বিজ্ঞাপনের স্লট পেজে বসানো আছে। চালু করতে মালিকের নিজের Google Publisher ID লাগবে — অন্য কারো ID ব্যবহার করা যায় না, তাই ধাপগুলো এখানে দেওয়া হলো।</p>
-<div class="deploy">
-<div class="deploy-card v"><h3>🌐 Google AdSense — Website</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li><code>adsense.google.com</code>-এ সাইন আপ করে সাইট অ্যাপ্রুভ করাও</li><li>নিজের Publisher ID পাবে: <code>ca-pub-XXXX…</code></li><li>✅ তোমার Publisher ID <code>ca-pub-4886805802230846</code> ইতিমধ্যে এই পেজে বসানো হয়েছে — হেডে AdSense স্ক্রিপ্টসহ</li><li>স্লটের <code>data-ad-slot</code> নম্বর চাইলে AdSense প্যানেল থেকে বসাতে পারো (Auto Ads চালু থাকলে এমনিতেই বিজ্ঞাপন আসবে)</li><li>ব্যস — স্লটগুলো অটো লাইভ বিজ্ঞাপনে বদলে যাবে</li></ol></div>
-<div class="deploy-card a"><h3>📱 Google AdMob — Android App</h3><ol style="line-height:1.9;margin:0;padding-left:18px"><li><code>admob.google.com</code>-এ অ্যাপ রেজিস্টার করো</li><li>App ID পাবে: <code>ca-app-pub-XXXX…</code></li><li>APK বিল্ডে (Capacitor/TWA) AdMob প্লাগইন যোগ করো</li><li>Banner + Interstitial Ad Unit ID বসাও</li><li>ওয়েবে AdSense, অ্যাপে AdMob — দুই দিক থেকেই ইনকাম</li></ol></div>
-</div>
-<div class="ad-slot" style="padding:0;margin-top:14px"><div class="ad-box" data-ad-key="bottom-banner"><b>Advertisement • Google AdSense</b><span>নিচের ব্যানার স্লট — ID বসালেই লাইভ হবে</span></div></div>
-</section>
+
+
 
 <section class="section" id="privacy" data-view="settings"><h2>🔒 গোপনীয়তা — তোমার ডাটা, তোমার কাছেই</h2><p class="sub">এই টুলসে কোনো সার্ভার নেই। তুমি যা দাও, তা এই ব্রাউজার/ফোনের বাইরে কোথাও যায় না।</p>
 <div class="privacy-grid">
@@ -2692,12 +2698,12 @@ document.addEventListener('DOMContentLoaded',function(){var tm=document.getEleme
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeToolModal()});
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('bdtools_theme',t)}catch(e){}var b=document.getElementById('themeToggle');if(b)b.textContent=(t==='dark'?(document.documentElement.lang==='en'?'☀️ Light':'☀️ দিন'):(document.documentElement.lang==='en'?'🌙 Dark':'🌙 রাত'))}
 function toggleTheme(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')}
-var I18N={bn:{nav_home:'হোম',nav_tools:'টুলস',nav_apis:'API',nav_settings:'সেটিংস',search_ph:'🔍 ১৭৯টা টুল থেকে খুঁজুন — nid, জন্ম নিবন্ধন, id card, passport, whatsapp, emi, zakat, qr, data leak...',tools_title:'সব অটোমেশন টুলস — মোট ১৭৯টি টুল',apis_title:'🌐 পাবলিক API ডিরেক্টরি',apis_sub:'সব ফ্রি / পাবলিক API — খুঁজে দেখো, ক্যাটাগরি বেছে নাও।',settings_title:'⚙️ সেটিংস',lang_title:'🌐 ভাষা / Language',theme_title:'🌙 থিম / Theme',about_title:'ℹ️ About',featured_title:'🔥 জনপ্রিয় টুলস',close:'✕ বন্ধ করো',more:'আরও দেখাও ↓',search_label:'🔍 খুঁজুন',cat_label:'ক্যাটাগরি',auth_label:'Auth',privacy_note:'🔒 তোমার ডাটা তোমার ব্রাউজারেই থাকে — সার্ভারে যায় না, ইনডেক্স হয় না।'},
-en:{nav_home:'Home',nav_tools:'Tools',nav_apis:'APIs',nav_settings:'Settings',search_ph:'🔍 Search 179 tools — nid, birth certificate, id card, passport, whatsapp, emi, zakat, qr, data leak...',tools_title:'All Automation Tools — 179 tools total',apis_title:'🌐 Public API Directory',apis_sub:'All free / public APIs — search and filter by category.',settings_title:'⚙️ Settings',lang_title:'🌐 Language',theme_title:'🌙 Theme',about_title:'ℹ️ About',featured_title:'🔥 Popular Tools',close:'✕ Close',more:'Show more ↓',search_label:'🔍 Search',cat_label:'Category',auth_label:'Auth',privacy_note:'🔒 Your data stays in your browser — never uploaded or indexed.'}};
-function applyLang(l){document.documentElement.lang=l;var d=I18N[l]||I18N.bn;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.innerHTML=d[k]});document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph');if(d[k])el.setAttribute('placeholder',d[k])});var lt=document.getElementById('langToggle');if(lt)lt.textContent=(l==='bn'?'🌐 EN':'🌐 বাংলা');applyChromeLang(l);if(typeof renderToolCards==='function')renderToolCards();if(typeof initAPIs==='function'&&typeof API_DIR!=='undefined')initAPIs();wrapEmojis()}
+var I18N={bn:{nav_home:'হোম',nav_tools:'টুলস',nav_apis:'API',nav_settings:'সেটিংস',search_ph:'🔍 ১৭৯টা টুল থেকে খুঁজুন — nid, জন্ম নিবন্ধন, id card, passport, whatsapp, emi, zakat, qr, data leak...',tools_title:'সব অটোমেশন টুলস — মোট ১৭৯টি টুল',apis_title:'🌐 পাবলিক API ডিরেক্টরি',apis_sub:'সব ফ্রি / পাবলিক API — খুঁজে দেখো, ক্যাটাগরি বেছে নাও।',settings_title:'⚙️ সেটিংস',lang_title:'🌐 ভাষা / Language',theme_title:'🌙 থিম / Theme',about_title:'ℹ️ About',featured_title:'🔥 জনপ্রিয় টুলস',close:'✕ বন্ধ করো',more:'আরও দেখাও ↓',search_label:'🔍 খুঁজুন',cat_label:'ক্যাটাগরি',auth_label:'Auth',privacy_note:'🔒 তোমার ডাটা তোমার ব্রাউজারেই থাকে — সার্ভারে যায় না, ইনডেক্স হয় না।',biz_title:'💡 বিজনেস আইডিয়া — ১২টা উপায়',biz_sub:'টুলসের ট্রাফিক দিয়েই আয় — এই ১২টা আইডিয়া থেকে শুরু করো। প্রতিটায় কী লাগবে আর কত আয় হতে পারে, দেওয়া আছে।',biz_note:'* আয় আনুমানিক — ট্রাফিক, দক্ষতা আর পরিশ্রমের ওপর নির্ভর করে।',biz_hero_title:'💡 বিজনেস আইডিয়া — ১২টা উপায়',biz_hero_text:'এই টুলসের ট্রাফিক দিয়েই আরও আয় করা যায় — সিভি সার্ভিস থেকে ইউটিউব চ্যানেল। নিচে <a href="#business-ideas" style="font-weight:700;text-decoration:underline">বিজনেস আইডিয়া</a> দেখো।',income_ads:'এই পেজে AdSense স্লট <b>রেডি করে দেওয়া আছে</b> (উপরে ও টুলসের নিচে)। শুধু নিজের Publisher ID বসালেই ওয়েবসাইটে বিজ্ঞাপন চলবে, আর APK-তে AdMob। BD ট্রাফিকে প্রতি ১,০০০ ভিজিটে আনুমানিক $3–$12 আয় সম্ভব (গ্যারান্টি নয়, ট্রাফিকের মানের ওপর নির্ভর করে)।',ad_slot_note:'এখানে AdSense বিজ্ঞাপন দেখাবে'},
+en:{nav_home:'Home',nav_tools:'Tools',nav_apis:'APIs',nav_settings:'Settings',search_ph:'🔍 Search 179 tools — nid, birth certificate, id card, passport, whatsapp, emi, zakat, qr, data leak...',tools_title:'All Automation Tools — 179 tools total',apis_title:'🌐 Public API Directory',apis_sub:'All free / public APIs — search and filter by category.',settings_title:'⚙️ Settings',lang_title:'🌐 Language',theme_title:'🌙 Theme',about_title:'ℹ️ About',featured_title:'🔥 Popular Tools',close:'✕ Close',more:'Show more ↓',search_label:'🔍 Search',cat_label:'Category',auth_label:'Auth',privacy_note:'🔒 Your data stays in your browser — never uploaded or indexed.',biz_title:'💡 Business Ideas — 12 Ways',biz_sub:'Earn from the tools traffic — start with these 12 ideas. Each one shows what you need and what it can pay.',biz_note:'* Income is approximate — it depends on traffic, skill and effort.',biz_hero_title:'💡 Business Ideas — 12 Ways',biz_hero_text:'You can earn more from this tools traffic — from CV services to a YouTube channel. See <a href="#business-ideas" style="font-weight:700;text-decoration:underline">Business Ideas</a> below.',income_ads:'AdSense slots are <b>ready on this page</b> (above and below the tools). Just add your own Publisher ID and ads will run on the website, and AdMob in the APK. With BD traffic, roughly $3–$12 per 1,000 visits is possible (not guaranteed — it depends on traffic quality).',ad_slot_note:'Ads will show here'}};
+function applyLang(l){document.documentElement.lang=l;var d=I18N[l]||I18N.bn;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.innerHTML=d[k]});document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph');if(d[k])el.setAttribute('placeholder',d[k])});var lt=document.getElementById('langToggle');if(lt)lt.textContent=(l==='bn'?'🌐 EN':'🌐 বাংলা');applyChromeLang(l);if(typeof renderToolCards==='function')renderToolCards();if(typeof renderBizIdeas==='function')renderBizIdeas();if(typeof initAPIs==='function'&&typeof API_DIR!=='undefined')initAPIs();wrapEmojis()}
 function setLang(l){try{localStorage.setItem('bdtools_lang',l)}catch(e){}applyLang(l)}
 function toggleLang(){setLang(document.documentElement.lang==='en'?'bn':'en')}
-document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h==='#tools')showView('tools');else if(h==='#premium'||h==='#income'||h==='#deploy'||h==='#ads-setup'||h==='#live-projects')showView('home');else if(h==='#developer'||h==='#privacy')showView('settings')})});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h==='#tools')showView('tools');else if(h==='#premium'||h==='#income'||h==='#business-ideas'||h==='#live-projects')showView('home');else if(h==='#developer'||h==='#privacy')showView('settings')})});
 // ===== API directory =====
 var apiList=[],apiShown=0;var API_PAGE=100;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -2706,6 +2712,22 @@ var CLIP_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke
 function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
 function copyApiLink(url,btn){var en=document.documentElement.lang==='en';var done=function(){var old=btn.innerHTML;btn.classList.add('copied');btn.innerHTML='✅ '+(en?'Copied!':'কপি হয়েছে!');setTimeout(function(){btn.classList.remove('copied');btn.innerHTML=old},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallbackCopy(url);done()})}else{fallbackCopy(url);done()}}
 function apiCard(a){var en=document.documentElement.lang==='en';return '<div class="api-card"><h3><a href="'+esc(a.l)+'" target="_blank" rel="noopener">'+esc(a.n)+'</a></h3><p>'+esc(a.d)+'</p><div class="chiprow"><span class="chip">'+esc(a.cat)+'</span>'+apiAuthChip(a.a)+'<span class="chip">'+(a.h==='Yes'?'🔒 HTTPS':'⚠️ HTTP')+'</span><span class="chip">'+(a.c==='Yes'?'✅ CORS':a.c==='No'?'❌ CORS':'❓ CORS')+'</span></div><button type="button" class="api-copy" data-url="'+esc(a.l)+'">'+CLIP_SVG+'<span>'+(en?'Copy link':'লিংক কপি')+'</span></button></div>'}
+var BIZ_IDEAS=[
+{e:'📄',t:['সিভি/রিজিউমে সার্ভিস','CV / Resume Service'],d:['চাকরিপ্রার্থীদের জন্য প্রফেশনাল সিভি বানিয়ে দাও।','Make professional CVs for job seekers.'],m:['২০০–৫০০ টাকা / টা','৳200–500 / piece']},
+{e:'🖼️',t:['পাসপোর্ট ছবি + আবেদন সার্ভিস','Passport Photo + Application Service'],d:['পাসপোর্ট সাইজ ছবি আর অনলাইন ফরম পূরণে সাহায্য করো।','Help with passport-size photos and online forms.'],m:['১০০–৩০০ টাকা / টা','৳100–300 / piece']},
+{e:'📣',t:['ফেসবুক পেজ ম্যানেজমেন্ট','Facebook Page Management'],d:['ছোট দোকান আর পেজের পোস্ট, কমেন্ট আর মেসেজ সামলাও।','Manage posts, comments and messages for small shops and pages.'],m:['২,০০০–৫,০০০ টাকা / মাস','৳2,000–5,000 / month']},
+{e:'🎨',t:['লোগো / ব্যানার ডিজাইন','Logo / Banner Design'],d:['দোকান আর পেজের লোগো, ব্যানার আর পোস্টার বানাও।','Design logos, banners and posters for shops and pages.'],m:['৩০০–১,০০০ টাকা / টা','৳300–1,000 / piece']},
+{e:'📦',t:['ডিজিটাল প্রোডাক্ট বিক্রি','Sell Digital Products'],d:['CV, ইনভয়েস আর ফরমের টেমপ্লেট বানিয়ে অনলাইনে বিক্রি করো।','Sell CV, invoice and form templates online.'],m:['৫০–২০০ টাকা / টা','৳50–200 / piece']},
+{e:'🎬',t:['ইউটিউব টিউটোরিয়াল চ্যানেল','YouTube Tutorial Channel'],d:['টুলসের ব্যবহার শিখিয়ে ভিডিও বানাও — ভিউ থেকে আয়।','Teach how to use the tools in videos — earn from views.'],m:['ভিউ থেকে আয়','Income from views']},
+{e:'✈️',t:['টেলিগ্রাম প্রিমিয়াম চ্যানেল','Telegram Premium Channel'],d:['প্রিমিয়াম টিপস, টুলস আপডেট আর আর্নিং গাইডের পেইড চ্যানেল।','A paid channel for premium tips, tools updates and earning guides.'],m:['৯৯–১৯৯ টাকা / মাস','৳99–199 / month']},
+{e:'🌐',t:['ছোট ব্যবসার ওয়েবসাইট','Websites for Small Businesses'],d:['দোকান আর পেজের জন্য ল্যান্ডিং পেজ বানিয়ে দাও।','Build landing pages for shops and pages.'],m:['৩,০০০–১০,০০০ টাকা / টা','৳3,000–10,000 / piece']},
+{e:'🔗',t:['অ্যাফিলিয়েট মার্কেটিং','Affiliate Marketing'],d:['হোস্টিং, ডোমেইন আর টুলস রেফার করে কমিশন আয় করো।','Earn commission by referring hosting, domains and tools.'],m:['কমিশন','Commission']},
+{e:'🎓',t:['অনলাইন কোর্স','Online Courses'],d:['টুলস, ডিজাইন আর ফ্রিল্যান্সিং শিখিয়ে কোর্স বিক্রি করো।','Sell courses teaching tools, design and freelancing.'],m:['৩০০–১,০০০ টাকা / কোর্স','৳300–1,000 / course']},
+{e:'💼',t:['ফ্রিল্যান্সিং গিগ','Freelancing Gigs'],d:['Fiverr / Upwork-এ ডিজাইন, ডাটা এন্ট্রি আর ভিডিও এডিটের কাজ নাও।','Take design, data-entry and video-editing jobs on Fiverr / Upwork.'],m:['ডলারে আয়','Income in dollars']},
+{e:'📲',t:['বাল্ক SMS সার্ভিস','Bulk SMS Service'],d:['দোকান আর প্রতিষ্ঠানের প্রোমোশন SMS পাঠিয়ে দাও।','Send promotional SMS for shops and organizations.'],m:['প্রতি SMS-এ আয়','Income per SMS']}
+];
+function bizCard(b){var i=document.documentElement.lang==='en'?1:0;return '<div class="biz-card"><div class="biz-ic">'+b.e+'</div><h3>'+b.t[i]+'</h3><p>'+b.d[i]+'</p><span class="biz-pay">'+b.m[i]+'</span></div>'}
+function renderBizIdeas(){var g=document.getElementById('bizGrid');if(!g)return;g.innerHTML=BIZ_IDEAS.map(bizCard).join('')}
 function filterAPIs(){var q=(document.getElementById('apiSearch').value||'').toLowerCase();var cat=document.getElementById('apiCat').value;var auth=document.getElementById('apiAuth').value;apiList=API_DIR.filter(function(a){var okQ=!q||(a.n+' '+a.d+' '+a.cat).toLowerCase().indexOf(q)>=0;var okC=!cat||a.cat===cat;var okA=!auth||a.a===auth;return okQ&&okC&&okA});apiShown=0;renderAPIs(true)}
 function renderAPIs(reset){var box=document.getElementById('apiResults');if(reset)box.innerHTML='';var next=apiList.slice(apiShown,apiShown+API_PAGE);box.insertAdjacentHTML('beforeend',next.map(apiCard).join(''));apiShown+=next.length;document.getElementById('apiMore').style.display=(apiShown<apiList.length)?'':'none';var c=document.getElementById('apiCount');if(c){var en=document.documentElement.lang==='en';c.textContent=en?('Total '+API_DIR.length.toLocaleString('en-US')+' APIs • showing '+apiShown+' / '+apiList.length):('মোট '+API_DIR.length.toLocaleString('en-US')+'টি API • '+apiShown+' / '+apiList.length+' দেখানো হচ্ছে')}}
 function apiMore(){renderAPIs(false)}
