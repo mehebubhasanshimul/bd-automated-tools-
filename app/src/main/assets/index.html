@@ -261,6 +261,83 @@ body{padding-bottom:84px}
 @media(max-width:700px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
 .feat-btn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;transition:transform .2s ease,box-shadow .2s ease;color:var(--text)}
 .feat-btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(5,150,105,.18);border-color:var(--green)}
+
+/* ===== v2.1: mobile layout + animations (360px-first) ===== */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,video,canvas{max-width:100%}
+.api-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.modal-sheet{max-height:92vh;max-height:90dvh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.topbar{padding-top:env(safe-area-inset-top,0px)}
+.hero-main{animation:fadeUp .6s cubic-bezier(.22,.8,.32,1) both}
+.hero-main:before,.hero-main:after{animation:floaty 7s ease-in-out infinite alternate}
+.dev-card:after{animation:floaty 8s ease-in-out infinite alternate}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floaty{from{transform:translateY(0) translateX(0)}to{transform:translateY(-14px) translateX(10px)}}
+.tool-card:active,.feat-btn:active,.btn:active,.pill:active,.icon-btn:active,.cat:active{transform:scale(.96)}
+.tool-card:nth-child(12n+2){animation-delay:.05s}
+.tool-card:nth-child(12n+3){animation-delay:.1s}
+.tool-card:nth-child(12n+4){animation-delay:.15s}
+.tool-card:nth-child(12n+5){animation-delay:.2s}
+.tool-card:nth-child(12n+6){animation-delay:.25s}
+.tool-card:nth-child(12n+7){animation-delay:.3s}
+.tool-card:nth-child(12n+8){animation-delay:.35s}
+.tool-card:nth-child(12n+9){animation-delay:.4s}
+.tool-card:nth-child(12n+10){animation-delay:.45s}
+.tool-card:nth-child(12n+11){animation-delay:.5s}
+.tool-card:nth-child(12n+12){animation-delay:.55s}
+.api-card{animation:cardIn .5s cubic-bezier(.22,.8,.32,1) both}
+.api-card:nth-child(10n+2){animation-delay:.04s}
+.api-card:nth-child(10n+3){animation-delay:.08s}
+.api-card:nth-child(10n+4){animation-delay:.12s}
+.api-card:nth-child(10n+5){animation-delay:.16s}
+.api-card:nth-child(10n+6){animation-delay:.2s}
+.api-card:nth-child(10n+7){animation-delay:.24s}
+.api-card:nth-child(10n+8){animation-delay:.28s}
+.api-card:nth-child(10n+9){animation-delay:.32s}
+.api-card:nth-child(10n+10){animation-delay:.36s}
+.pill.gold{animation:badgePulse 2.4s ease-in-out infinite}
+@keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.shimmer-line{display:block;height:14px;border-radius:7px;margin:6px 0;background:linear-gradient(90deg,var(--card2) 25%,var(--line) 50%,var(--card2) 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.shimmer-line.short{width:62%}
+.ad-slot{min-height:90px;border-radius:16px}
+.ad-slot:not(:has(.adsbygoogle)){background:linear-gradient(90deg,var(--card2) 25%,var(--line) 50%,var(--card2) 75%);background-size:200% 100%;animation:shimmer 1.6s linear infinite}
+.ad-slot .adsbygoogle{animation:fadeIn .5s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.promo-in{position:relative;overflow:hidden;border-radius:20px;padding:18px 20px;background:linear-gradient(120deg,#92400e,#f59e0b 45%,#047857 95%);color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 14px 30px rgba(245,158,11,.28)}
+.promo-in b{font-size:17px;display:block}
+.promo-in span{font-size:13.5px;opacity:.93}
+.promo-btn{margin-left:auto;background:#fff;color:#92400e;font-weight:800;border-radius:999px;padding:11px 16px;text-decoration:none;white-space:nowrap}
+.promo-in .sheen{position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-160%);animation:sheen 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{60%,100%{transform:translateX(340%)}}
+@media(max-width:820px){
+.topbar-in{padding:10px 12px;gap:8px}
+.logo{flex:0 0 auto}
+.top-actions{flex:1 1 auto;min-width:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+.top-actions::-webkit-scrollbar{display:none}
+.top-actions .pill,.top-actions .icon-btn{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}
+}
+@media(max-width:640px){
+.hero-main{padding:22px 16px}
+.hero-main h1{font-size:29px}
+.dev-card{padding:22px 16px}
+.section{padding:18px 14px}
+.ws-box{padding:16px}
+.searchbar input{min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr}
+.pill,.icon-btn,.cat{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.bottomnav button{min-height:44px}
+.logo{font-size:17px}
+.logo img{width:32px;height:32px}
+.tool-pane table{display:block;overflow-x:auto;width:100%}
+}
+@media(max-width:560px){
+.api-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -1827,9 +1904,14 @@ Oil 1L,180,2</textarea>
 <div><label data-i18n="cat_label">ক্যাটাগরি</label><select id="apiCat" onchange="filterAPIs()"></select></div>
 <div><label data-i18n="auth_label">Auth</label><select id="apiAuth" onchange="filterAPIs()"><option value="">সবগুলো</option><option value="No">🟢 চাবি লাগে না</option><option value="apiKey">🔑 API Key</option><option value="OAuth">🔐 OAuth</option></select></div>
 </div>
-<div id="apiResults" style="margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px"></div>
+<div id="apiResults" class="api-grid"></div>
 <div style="text-align:center;margin-top:14px"><button class="btn" id="apiMore" onclick="apiMore()">আরও দেখাও ↓</button></div>
 <p class="kbd">📚 সোর্স: public-apis (GitHub, MIT) — কিছু API সময়ের সাথে বন্ধ বা নিয়ম বদলাতে পারে; ব্যবহারের আগে নিজের সাইটে যাচাই করে নিও।</p>
+</section>
+
+
+<section class="section" data-view="home">
+<div class="promo-in"><span class="sheen"></span><span style="font-size:26px">👑</span><div><b>Premium — প্রথম ৫ বার সম্পূর্ণ ফ্রি!</b><span>Pro মাত্র ৳১৯৯/মাস • Business ৳৪৯৯/মাস — সব Pro ফিচার আনলিমিটেড</span></div><a class="promo-btn" href="#premium">Premium দেখো →</a></div>
 </section>
 
 <section class="section" id="premium" data-view="home"><h2>👑 Premium সার্ভিস — ফ্রি টুলসের পাওয়ার-আপ</h2><p class="sub">সব বেসিক টুল চিরকাল ফ্রি। যারা ব্যবসা বড় করতে চায়, তাদের জন্য Pro ফিচার আর ডান-ফর-ইউ সার্ভিস — বিকাশ / নগদে পেমেন্ট।</p>
@@ -2547,20 +2629,20 @@ function proUpgrade(plan){showToast('👑 '+plan+' — অর্ডার কর
 function apiErr(el,msg){document.getElementById(el).innerHTML='<b style="color:#e11d48">⚠️ '+msg+'</b><br><span style="color:var(--muted)">ইন্টারনেট চেক করে আবার চেষ্টা করো।</span>'}
 async function apiGet(url){var r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 var WX_LABEL={0:'☀️ পরিষ্কার আকাশ',1:'🌤️ প্রায় পরিষ্কার',2:'⛅ আংশিক মেঘলা',3:'☁️ মেঘলা',45:'🌫️ কুয়াশা',48:'🌫️ কুয়াশা',51:'🌦️ হালকা গুঁড়ি গুঁড়ি বৃষ্টি',53:'🌦️ গুঁড়ি গুঁড়ি বৃষ্টি',55:'🌦️ বৃষ্টি',61:'🌧️ হালকা বৃষ্টি',63:'🌧️ বৃষ্টি',65:'🌧️ ভারী বৃষ্টি',71:'🌨️ হালকা তুষার',73:'🌨️ তুষার',75:'🌨️ ভারী তুষার',80:'🌧️ হালকা ঝড়ো বৃষ্টি',81:'🌧️ ঝড়ো বৃষ্টি',82:'🌧️ ভারী ঝড়ো বৃষ্টি',95:'⛈️ বজ্রঝড়'};
-async function apiWeather(){var out='apiWxOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var c=document.getElementById('apiWxCity').value.split(',');var city=document.getElementById('apiWxCity').selectedOptions[0].text;var d=await apiGet('https://api.open-meteo.com/v1/forecast?latitude='+c[0]+'&longitude='+c[1]+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');var cur=d.current;document.getElementById(out).innerHTML='<b style="font-size:22px">🌦️ '+city+' — '+cur.temperature_2m+'°C</b><br>'+(WX_LABEL[cur.weather_code]||'🌡️ আবহাওয়া কোড '+cur.weather_code)+'<br>💧 আর্দ্রতা: '+cur.relative_humidity_2m+'% &nbsp;•&nbsp; 💨 বাতাস: '+cur.wind_speed_10m+' km/h<br><span style="color:var(--muted)">সময়: '+cur.time.replace('T',' ')+' • Open-Meteo</span>'}catch(e){apiErr(out,'আবহাওয়া আনা যায়নি')}}
-async function apiCurrency(){var out='apiFxOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var amt=parseFloat(document.getElementById('apiFxAmt').value)||0;var from=document.getElementById('apiFxFrom').value;var d=await apiGet('https://open.er-api.com/v6/latest/'+from);var rate=d.rates.BDT;if(!rate)throw new Error('no BDT');document.getElementById(out).innerHTML='<b style="font-size:22px">'+amt+' '+from+' = ৳'+(amt*rate).toLocaleString('en-IN',{maximumFractionDigits:2})+'</b><br>১ '+from+' = ৳'+rate+'<br><span style="color:var(--muted)">আজকের রেট • open.er-api.com</span>'}catch(e){apiErr(out,'রেট আনা যায়নি')}}
-async function apiPrayer(){var out='apiPrOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var city=document.getElementById('apiPrCity').value.trim()||'Dhaka';var country=document.getElementById('apiPrCountry').value.trim()||'Bangladesh';var d=await apiGet('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method=1');var t=d.data.timings;var rows=[['🌅 ফজর',t.Fajr],['☀️ সূর্যোদয়',t.Sunrise],['🕌 যোহর',t.Dhuhr],['🌇 আসর',t.Asr],['🌆 মাগরিব',t.Maghrib],['🌙 ইশা',t.Isha]];document.getElementById(out).innerHTML='<b style="font-size:19px">🕌 '+city+' — আজকের নামাজের সময়</b><br>'+rows.map(function(r){return r[0]+': <b>'+r[1]+'</b>'}).join('<br>')+'<br><span style="color:var(--muted)">'+d.data.date.readable+' • AlAdhan</span>'}catch(e){apiErr(out,'নামাজের সময় আনা যায়নি')}}
-async function apiHoliday(){var out='apiHolOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var y=document.getElementById('apiHolYear').value;var d=await apiGet('https://date.nager.at/api/v3/PublicHolidays/'+y+'/BD');document.getElementById(out).innerHTML='<b style="font-size:19px">📅 '+y+' — বাংলাদেশের সরকারি ছুটি ('+d.length+'টি)</b><br>'+d.map(function(h){return '• <b>'+h.date+'</b> — '+h.localName+' ('+h.name+')'}).join('<br>')+'<br><span style="color:var(--muted)">Nager.Date</span>'}catch(e){apiErr(out,'ছুটির তালিকা আনা যায়নি')}}
-async function apiDict(){var out='apiDictOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var w=document.getElementById('apiDictWord').value.trim()||'hello';var d=await apiGet('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));var e=d[0];var ph=(e.phonetics||[]).find(function(p){return p.text})||{};var html='<b style="font-size:22px">📖 '+e.word+'</b> '+(ph.text||'')+'<br>';(e.meanings||[]).slice(0,3).forEach(function(mn){html+='<br><b>'+mn.partOfSpeech+'</b><br>'+(mn.definitions||[]).slice(0,2).map(function(df,i){return (i+1)+'. '+df.definition+(df.example?'<br><i>“'+df.example+'”</i>':'')}).join('<br>')});document.getElementById(out).innerHTML=html}catch(e){apiErr(out,'শব্দটি পাওয়া যায়নি — বানান চেক করো')}}
-async function apiQuote(){var out='apiQuoteOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var d=await apiGet('https://dummyjson.com/quotes/random');document.getElementById(out).innerHTML='<b style="font-size:19px">“'+d.quote+'”</b><br>— '+d.author+'<br><span style="color:var(--muted)">DummyJSON</span>'}catch(e){apiErr(out,'উক্তি আনা যায়নি')}}
-async function apiJoke(){var out='apiJokeOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var d=await apiGet('https://v2.jokeapi.dev/joke/Programming,Miscellaneous,Pun?type=single');document.getElementById(out).innerHTML='<b style="font-size:18px">😂 '+d.joke+'</b><br><span style="color:var(--muted)">JokeAPI • '+d.category+'</span>'}catch(e){apiErr(out,'জোকস আনা যায়নি')}}
-async function apiIP(){var out='apiIPOut';document.getElementById(out).innerHTML='⏳ লোড হচ্ছে…';try{var d=await apiGet('https://ipwho.is/');if(!d.success)throw new Error('fail');document.getElementById(out).innerHTML='<b style="font-size:19px">🌐 '+d.ip+'</b><br>📍 '+d.city+', '+d.region+', '+d.country+' ('+d.country_code+')<br>🏢 ISP: '+d.connection.isp+'<br>🕐 টাইমজোন: '+d.timezone.id+' ('+d.timezone.abbr+')<br><span style="color:var(--muted)">ipwho.is</span>'}catch(e){apiErr(out,'IP তথ্য আনা যায়নি')}}
+async function apiWeather(){var out='apiWxOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var c=document.getElementById('apiWxCity').value.split(',');var city=document.getElementById('apiWxCity').selectedOptions[0].text;var d=await apiGet('https://api.open-meteo.com/v1/forecast?latitude='+c[0]+'&longitude='+c[1]+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');var cur=d.current;document.getElementById(out).innerHTML='<b style="font-size:22px">🌦️ '+city+' — '+cur.temperature_2m+'°C</b><br>'+(WX_LABEL[cur.weather_code]||'🌡️ আবহাওয়া কোড '+cur.weather_code)+'<br>💧 আর্দ্রতা: '+cur.relative_humidity_2m+'% &nbsp;•&nbsp; 💨 বাতাস: '+cur.wind_speed_10m+' km/h<br><span style="color:var(--muted)">সময়: '+cur.time.replace('T',' ')+' • Open-Meteo</span>'}catch(e){apiErr(out,'আবহাওয়া আনা যায়নি')}}
+async function apiCurrency(){var out='apiFxOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var amt=parseFloat(document.getElementById('apiFxAmt').value)||0;var from=document.getElementById('apiFxFrom').value;var d=await apiGet('https://open.er-api.com/v6/latest/'+from);var rate=d.rates.BDT;if(!rate)throw new Error('no BDT');document.getElementById(out).innerHTML='<b style="font-size:22px">'+amt+' '+from+' = ৳'+(amt*rate).toLocaleString('en-IN',{maximumFractionDigits:2})+'</b><br>১ '+from+' = ৳'+rate+'<br><span style="color:var(--muted)">আজকের রেট • open.er-api.com</span>'}catch(e){apiErr(out,'রেট আনা যায়নি')}}
+async function apiPrayer(){var out='apiPrOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var city=document.getElementById('apiPrCity').value.trim()||'Dhaka';var country=document.getElementById('apiPrCountry').value.trim()||'Bangladesh';var d=await apiGet('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method=1');var t=d.data.timings;var rows=[['🌅 ফজর',t.Fajr],['☀️ সূর্যোদয়',t.Sunrise],['🕌 যোহর',t.Dhuhr],['🌇 আসর',t.Asr],['🌆 মাগরিব',t.Maghrib],['🌙 ইশা',t.Isha]];document.getElementById(out).innerHTML='<b style="font-size:19px">🕌 '+city+' — আজকের নামাজের সময়</b><br>'+rows.map(function(r){return r[0]+': <b>'+r[1]+'</b>'}).join('<br>')+'<br><span style="color:var(--muted)">'+d.data.date.readable+' • AlAdhan</span>'}catch(e){apiErr(out,'নামাজের সময় আনা যায়নি')}}
+async function apiHoliday(){var out='apiHolOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var y=document.getElementById('apiHolYear').value;var d=await apiGet('https://date.nager.at/api/v3/PublicHolidays/'+y+'/BD');document.getElementById(out).innerHTML='<b style="font-size:19px">📅 '+y+' — বাংলাদেশের সরকারি ছুটি ('+d.length+'টি)</b><br>'+d.map(function(h){return '• <b>'+h.date+'</b> — '+h.localName+' ('+h.name+')'}).join('<br>')+'<br><span style="color:var(--muted)">Nager.Date</span>'}catch(e){apiErr(out,'ছুটির তালিকা আনা যায়নি')}}
+async function apiDict(){var out='apiDictOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var w=document.getElementById('apiDictWord').value.trim()||'hello';var d=await apiGet('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));var e=d[0];var ph=(e.phonetics||[]).find(function(p){return p.text})||{};var html='<b style="font-size:22px">📖 '+e.word+'</b> '+(ph.text||'')+'<br>';(e.meanings||[]).slice(0,3).forEach(function(mn){html+='<br><b>'+mn.partOfSpeech+'</b><br>'+(mn.definitions||[]).slice(0,2).map(function(df,i){return (i+1)+'. '+df.definition+(df.example?'<br><i>“'+df.example+'”</i>':'')}).join('<br>')});document.getElementById(out).innerHTML=html}catch(e){apiErr(out,'শব্দটি পাওয়া যায়নি — বানান চেক করো')}}
+async function apiQuote(){var out='apiQuoteOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var d=await apiGet('https://dummyjson.com/quotes/random');document.getElementById(out).innerHTML='<b style="font-size:19px">“'+d.quote+'”</b><br>— '+d.author+'<br><span style="color:var(--muted)">DummyJSON</span>'}catch(e){apiErr(out,'উক্তি আনা যায়নি')}}
+async function apiJoke(){var out='apiJokeOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var d=await apiGet('https://v2.jokeapi.dev/joke/Programming,Miscellaneous,Pun?type=single');document.getElementById(out).innerHTML='<b style="font-size:18px">😂 '+d.joke+'</b><br><span style="color:var(--muted)">JokeAPI • '+d.category+'</span>'}catch(e){apiErr(out,'জোকস আনা যায়নি')}}
+async function apiIP(){var out='apiIPOut';document.getElementById(out).innerHTML='<span class="shimmer-line"></span><span class="shimmer-line short"></span>⏳ লোড হচ্ছে…';try{var d=await apiGet('https://ipwho.is/');if(!d.success)throw new Error('fail');document.getElementById(out).innerHTML='<b style="font-size:19px">🌐 '+d.ip+'</b><br>📍 '+d.city+', '+d.region+', '+d.country+' ('+d.country_code+')<br>🏢 ISP: '+d.connection.isp+'<br>🕐 টাইমজোন: '+d.timezone.id+' ('+d.timezone.abbr+')<br><span style="color:var(--muted)">ipwho.is</span>'}catch(e){apiErr(out,'IP তথ্য আনা যায়নি')}}
 
 
 // ===== v2 app shell: views, theme, language, modal, API directory =====
 function showView(v){document.querySelectorAll('[data-view]').forEach(function(el){el.classList.toggle('view-hidden',el.getAttribute('data-view')!==v)});document.querySelectorAll('.bottomnav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===v)});try{localStorage.setItem('bdtools_view',v)}catch(e){}window.scrollTo({top:0})}
 function closeToolModal(){var mb=document.getElementById('modalBody');var ws=document.getElementById('workspace');while(mb.firstChild){ws.appendChild(mb.firstChild)}document.getElementById('toolModal').classList.add('hidden');document.body.style.overflow=''}
-document.getElementById('toolModal').addEventListener('click',function(e){if(e.target===this)closeToolModal()});
+document.addEventListener('DOMContentLoaded',function(){var tm=document.getElementById('toolModal');if(tm)tm.addEventListener('click',function(e){if(e.target===this)closeToolModal()})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeToolModal()});
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('bdtools_theme',t)}catch(e){}var b=document.getElementById('themeToggle');if(b)b.textContent=(t==='dark'?'☀️ Light':'🌙 Dark')}
 function toggleTheme(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')}
@@ -2579,8 +2661,10 @@ function filterAPIs(){var q=(document.getElementById('apiSearch').value||'').toL
 function renderAPIs(reset){var box=document.getElementById('apiResults');if(reset)box.innerHTML='';var next=apiList.slice(apiShown,apiShown+API_PAGE);box.insertAdjacentHTML('beforeend',next.map(apiCard).join(''));apiShown+=next.length;document.getElementById('apiMore').style.display=(apiShown<apiList.length)?'':'none';var c=document.getElementById('apiCount');if(c)c.textContent='মোট '+API_DIR.length.toLocaleString('en-US')+'টি API • '+apiShown+' / '+apiList.length+' দেখানো হচ্ছে'}
 function apiMore(){renderAPIs(false)}
 function initAPIs(){var sel=document.getElementById('apiCat');var cats=[];API_DIR.forEach(function(a){if(cats.indexOf(a.cat)<0)cats.push(a.cat)});cats.sort();sel.innerHTML='<option value="">সব ক্যাটাগরি</option>'+cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('');filterAPIs()}
+
+function initCountUp(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.stat b').forEach(function(b){var txt=b.textContent.trim();var i=0;while(i<txt.length&&txt.charAt(i)>='0'&&txt.charAt(i)<='9')i++;if(!i)return;var target=parseInt(txt.slice(0,i),10),suf=txt.slice(i);if(target<=0)return;var t0=null;function step(ts){if(t0===null)t0=ts;var p=Math.min((ts-t0)/900,1);var e=1-Math.pow(1-p,3);b.textContent=Math.round(target*e)+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
 // ===== init v2 =====
-(function initV2(){var t='light';try{t=localStorage.getItem('bdtools_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}setTheme(t);var l='bn';try{l=localStorage.getItem('bdtools_lang')||'bn'}catch(e){}applyLang(l);var v='home';try{v=localStorage.getItem('bdtools_view')||'home'}catch(e){}if(location.hash==='#tools')v='tools';showView(v);initAPIs()})();
+(function initV2(){var t='light';try{t=localStorage.getItem('bdtools_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}setTheme(t);var l='bn';try{l=localStorage.getItem('bdtools_lang')||'bn'}catch(e){}applyLang(l);var v='home';try{v=localStorage.getItem('bdtools_view')||'home'}catch(e){}if(location.hash==='#tools')v='tools';showView(v);initAPIs();initCountUp()})();
 
 genQR();
 </script>
