@@ -363,6 +363,13 @@ img,video,canvas{max-width:100%}
 .tool-pane{position:relative}
 .pane-loading{position:absolute;inset:0;background:var(--card);z-index:5;display:flex;align-items:center;justify-content:center}
 .pane-loading-in{display:flex;flex-direction:column;align-items:center;gap:10px;width:80%;max-width:340px;color:var(--muted);font-size:14px;text-align:center}
+
+/* ===== v2.4: API directory copy-link button ===== */
+.api-copy{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-weight:700;font-size:13.5px;cursor:pointer;transition:background .2s ease,color .2s ease,transform .15s ease}
+.api-copy:hover{background:rgba(5,150,105,.12)}
+.api-copy:active{transform:scale(.96)}
+.api-copy svg{width:15px;height:15px;flex:none}
+.api-copy.copied{background:var(--green);color:#fff;border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -2695,10 +2702,14 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
 var apiList=[],apiShown=0;var API_PAGE=100;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function apiAuthChip(a){var en=document.documentElement.lang==='en';if(a==='No')return '<span class="chip ok">🟢 '+(en?'No key needed':'চাবি লাগে না')+'</span>';if(a==='apiKey')return '<span class="chip key">🔑 API Key</span>';if(a==='OAuth')return '<span class="chip oa">🔐 OAuth</span>';return '<span class="chip">'+esc(a)+'</span>'}
-function apiCard(a){return '<div class="api-card"><h3><a href="'+esc(a.l)+'" target="_blank" rel="noopener">'+esc(a.n)+'</a></h3><p>'+esc(a.d)+'</p><div class="chiprow"><span class="chip">'+esc(a.cat)+'</span>'+apiAuthChip(a.a)+'<span class="chip">'+(a.h==='Yes'?'🔒 HTTPS':'⚠️ HTTP')+'</span><span class="chip">'+(a.c==='Yes'?'✅ CORS':a.c==='No'?'❌ CORS':'❓ CORS')+'</span></div></div>'}
+var CLIP_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>';
+function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+function copyApiLink(url,btn){var en=document.documentElement.lang==='en';var done=function(){var old=btn.innerHTML;btn.classList.add('copied');btn.innerHTML='✅ '+(en?'Copied!':'কপি হয়েছে!');setTimeout(function(){btn.classList.remove('copied');btn.innerHTML=old},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallbackCopy(url);done()})}else{fallbackCopy(url);done()}}
+function apiCard(a){var en=document.documentElement.lang==='en';return '<div class="api-card"><h3><a href="'+esc(a.l)+'" target="_blank" rel="noopener">'+esc(a.n)+'</a></h3><p>'+esc(a.d)+'</p><div class="chiprow"><span class="chip">'+esc(a.cat)+'</span>'+apiAuthChip(a.a)+'<span class="chip">'+(a.h==='Yes'?'🔒 HTTPS':'⚠️ HTTP')+'</span><span class="chip">'+(a.c==='Yes'?'✅ CORS':a.c==='No'?'❌ CORS':'❓ CORS')+'</span></div><button type="button" class="api-copy" data-url="'+esc(a.l)+'">'+CLIP_SVG+'<span>'+(en?'Copy link':'লিংক কপি')+'</span></button></div>'}
 function filterAPIs(){var q=(document.getElementById('apiSearch').value||'').toLowerCase();var cat=document.getElementById('apiCat').value;var auth=document.getElementById('apiAuth').value;apiList=API_DIR.filter(function(a){var okQ=!q||(a.n+' '+a.d+' '+a.cat).toLowerCase().indexOf(q)>=0;var okC=!cat||a.cat===cat;var okA=!auth||a.a===auth;return okQ&&okC&&okA});apiShown=0;renderAPIs(true)}
 function renderAPIs(reset){var box=document.getElementById('apiResults');if(reset)box.innerHTML='';var next=apiList.slice(apiShown,apiShown+API_PAGE);box.insertAdjacentHTML('beforeend',next.map(apiCard).join(''));apiShown+=next.length;document.getElementById('apiMore').style.display=(apiShown<apiList.length)?'':'none';var c=document.getElementById('apiCount');if(c){var en=document.documentElement.lang==='en';c.textContent=en?('Total '+API_DIR.length.toLocaleString('en-US')+' APIs • showing '+apiShown+' / '+apiList.length):('মোট '+API_DIR.length.toLocaleString('en-US')+'টি API • '+apiShown+' / '+apiList.length+' দেখানো হচ্ছে')}}
 function apiMore(){renderAPIs(false)}
+document.addEventListener('click',function(e){var b=(e.target&&e.target.closest)?e.target.closest('.api-copy'):null;if(b&&b.getAttribute('data-url'))copyApiLink(b.getAttribute('data-url'),b)});
 function initAPIs(){var sel=document.getElementById('apiCat');var prev=sel.value;var cats=[];API_DIR.forEach(function(a){if(cats.indexOf(a.cat)<0)cats.push(a.cat)});cats.sort();var en=document.documentElement.lang==='en';sel.innerHTML='<option value="">'+(en?'All categories':'সব ক্যাটাগরি')+'</option>'+cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('');sel.value=prev;filterAPIs()}
 
 function initCountUp(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.stat b').forEach(function(b){var txt=b.textContent.trim();var i=0;while(i<txt.length&&txt.charAt(i)>='0'&&txt.charAt(i)<='9')i++;if(!i)return;var target=parseInt(txt.slice(0,i),10),suf=txt.slice(i);if(target<=0)return;var t0=null;function step(ts){if(t0===null)t0=ts;var p=Math.min((ts-t0)/900,1);var e=1-Math.pow(1-p,3);b.textContent=Math.round(target*e)+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
